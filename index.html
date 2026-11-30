@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#544332">
-  <meta name="description" content="2007년 피츠버그 프렌드십의 작은 아파트, 주민 공용 코르크 게시판.">
+  <meta name="description" content="2007년 피츠버그 프렌드십의 오래된 주택을 개조한 아파트, 주민 공용 코르크 게시판.">
   <title>Friendship · Residents' Notice Board · 2007</title>
   <style>
     :root{--ink:#30291f;--muted:#705b44;--wood:#5e3420;--wood-light:#a66f40;--cork:#b98e62;--paper:#f5eacb}
@@ -42,7 +42,6 @@
     .notice-strip{border-top:2px double #654a2d;padding-top:7px;margin-top:9px;text-align:center}
     .note{width:min(230px,42%);min-height:145px;padding:15px 13px 12px;font-family:'Comic Sans MS','Apple Chancery','Nanum Pen Script',cursive,sans-serif;font-size:clamp(12px,1.4vw,16px);line-height:1.42;overflow-wrap:anywhere;transition:box-shadow .12s;touch-action:none}
     .note .memo-head{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:16px;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid rgba(83,65,35,.23);font-size:clamp(10px,1.05vw,12px);font-family:'Courier New',monospace;font-weight:700;letter-spacing:.015em}
-    .note .memo-head .apartment{font-weight:normal;opacity:.65}
     .note .en{white-space:pre-line;margin:0 0 8px;font-weight:600}
     .note .ko{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.82em;line-height:1.45;white-space:pre-line;opacity:.83}
     .note .memo-text{white-space:pre-wrap;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(12px,1.35vw,15px);line-height:1.5;margin:0}
@@ -95,7 +94,6 @@
       .paper .pin{width:11px;height:11px}
       .note{width:43%;padding:14px 9px 11px;min-height:170px;font-size:12px}
       .note .memo-head{font-size:10px;display:block}
-      .note .memo-head .apartment{display:block;margin-top:2px}
       .note .en{font-size:12px}
       .note .ko{font-size:10.5px}
       .note.user{min-height:148px}
@@ -125,9 +123,9 @@
             <div class="subhead">RESIDENTS ONLY</div>
             <h2>NOTICE<br>BOARD</h2>
             <hr>
-            <p>공용 현관과 목조 계단을 사용하는 건물입니다.</p>
-            <p>통행에 방해가 되는 물건은 계단에 두지 마세요.</p>
-            <p>이웃에게 전할 말이 있다면 이곳에 메모를 남겨주세요.</p>
+            <p>계단에 짐을 쌓아두지 마세요.</p>
+            <p>나갈 때 현관문 꼭 닫기!</p>
+            <p>할 말 있으면 메모 붙이세요. 오래된 종이는 알아서 정리합니다.</p>
             <hr>
             <div class="seal">FRIENDSHIP · PITTSBURGH</div>
           </div>
@@ -144,7 +142,7 @@
         </div>
       </div>
       <div class="board-tools">
-        <span>JASON BETTIS / 2F &nbsp; · &nbsp; DAN / 3F</span>
+        <span>JASON &nbsp; · &nbsp; DAN</span>
         <button id="shuffle" type="button">다른 메모 보기 ↻</button>
       </div>
     </section>
@@ -156,7 +154,7 @@
         <div class="write-grid">
           <div class="field">
             <label for="alias">NAME / 호칭</label>
-            <input id="alias" type="text" maxlength="20" placeholder="1층 새 이웃" value="1층 새 이웃">
+            <input id="alias" type="text" maxlength="20" placeholder="새 이웃" value="새 이웃">
           </div>
           <div class="field">
             <label for="message">MESSAGE / 메모 내용 <span id="remaining">0/160</span></label>
@@ -199,31 +197,32 @@
       let myNotes = readNotes();
       let maxZ = 30;
 
-      // [대사 예시]는 원문 그대로. [구상]은 주민 게시판 메모 형식으로 각색.
-      // 2007년에는 반드시 Jason Bettis로 표시하며 Ez라는 이름은 사용하지 않는다.
+      // 정리된 에피소드는 세계관에서 확정된 일화로 반영.
+      // 대사 예시와 생활 에피소드는 주민 게시판에 맞게 각색한 메모로 표시.
+      // 2007년에는 Jason으로 표시하며 Ez라는 이름은 사용하지 않는다.
       const SCENES = [
         {
-          title:'스튜어트 리틀 · 원문 대사 예시',
+          title:'스튜어트 리틀',
           j:{en:'Say hello to Stuart Little!',ko:'인사해. 스튜어트 리틀이야!'},
           d:{en:'GET THAT THING AWAY FROM ME!',ko:'그거 당장 치워요!'}
         },
         {
-          title:'라따뚜이 · 원문 대사 예시 (2007년 6월 이후)',
+          title:'라따뚜이 (2007년 6월 이후)',
           j:{en:'What? You liked Ratatouille.',ko:'왜? 너 라따뚜이는 재밌게 봤잖아.'},
           d:{en:'THAT WAS A CARTOON!',ko:'그건 애니메이션이잖아요!'}
         },
         {
-          title:'온수 소동 · 구상 기반 각색',
+          title:'온수 소동',
           j:{en:'Third floor. Is the shower ever going to end?',ko:'3층. 샤워는 대체 언제 끝나는 거야?'},
           d:{en:'I pay rent here, too.',ko:'저도 여기 월세 내고 살거든요.'}
         },
         {
-          title:'난방과 창문 · 구상 기반 각색',
+          title:'난방과 창문',
           j:{en:'Turn the heat down before opening a window.',ko:'창문을 열기 전에 난방부터 좀 내려.'},
           d:{en:'Then tell this building to pick a temperature.',ko:'그럼 이 집더러 온도 좀 일정하게 유지하라고 하세요.'}
         },
         {
-          title:'가짜 쥐 소동 · 구상 기반 각색',
+          title:'가짜 쥐 소동',
           j:{en:'I think I saw a mouse. Come down to the second floor.',ko:'쥐가 나온 것 같은데. 2층으로 좀 내려와.'},
           d:{en:'Is this another excuse to make me watch a horror movie?',ko:'또 공포영화 같이 보자고 그러는 거 아니죠?'}
         }
@@ -250,7 +249,7 @@
       }
       function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
       function textNode(tag,cls,str){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=str;return el}
-      function makePaper({type,x,y,angle,head,apt,en,ko,id,text,color}){
+      function makePaper({type,x,y,angle,head,en,ko,id,text,color}){
         const article=document.createElement('article');
         article.className=`paper note ${type}`;
         article.style.left=`${x}%`;
@@ -273,11 +272,11 @@
             }
           });
           top.appendChild(tear);
-        } else top.appendChild(textNode('span','apartment',apt));
+        }
         article.appendChild(top);
         if(type==='user')article.appendChild(textNode('p','memo-text',text));
         else{
-          article.appendChild(textNode('p','en',`“${en}”`));
+          article.appendChild(textNode('p','en',en));
           article.appendChild(textNode('div','ko',ko));
         }
         if(type==='user')makeDraggable(article,id);
@@ -290,8 +289,8 @@
         const slots=[{jy:34,dy:39,jx:8,dx:55},{jy:65,dy:70,jx:14,dx:54}];
         pick.slice(0,2).forEach((scene,i)=>{
           const p=slots[i];
-          const a=makePaper({type:'jason',head:'J. BETTIS',apt:'2F',x:p.jx,y:p.jy,angle:-3,en:scene.j.en,ko:scene.j.ko});
-          const b=makePaper({type:'dan',head:'DAN',apt:'3F',x:p.dx,y:p.dy,angle:3,en:scene.d.en,ko:scene.d.ko});
+          const a=makePaper({type:'jason',head:'Jason',x:p.jx,y:p.jy,angle:-3,en:scene.j.en,ko:scene.j.ko});
+          const b=makePaper({type:'dan',head:'Dan',x:p.dx,y:p.dy,angle:3,en:scene.d.en,ko:scene.d.ko});
           a.title=scene.title;b.title=scene.title;
           sceneLayer.append(a,b);
         });
@@ -299,7 +298,7 @@
       function renderVisitors(){
         visitorLayer.replaceChildren();
         myNotes.forEach(n=>{
-          const el=makePaper({type:'user',head:n.alias,apt:'',x:n.x,y:n.y,angle:n.angle,id:n.id,text:n.text,color:n.color});
+          const el=makePaper({type:'user',head:n.alias,x:n.x,y:n.y,angle:n.angle,id:n.id,text:n.text,color:n.color});
           visitorLayer.appendChild(el);
           constrainElement(el,n,false);
         });

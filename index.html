@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#544332">
   <meta name="description" content="2007년 피츠버그 프렌드십의 오래된 주택을 개조한 아파트, 주민 공용 코르크 게시판.">
   <title>Friendship · Residents' Notice Board · 2007</title>
+  <!-- Jason: Nothing You Could Do / Dan: Square Peg (Latin handwriting only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Square+Peg&display=swap" rel="stylesheet">
   <style>
     :root{--ink:#30291f;--muted:#705b44;--wood:#5e3420;--wood-light:#a66f40;--cork:#b98e62;--paper:#f5eacb}
     *{box-sizing:border-box}
@@ -30,21 +34,21 @@
     .paper{position:absolute;width:29%;max-width:245px;min-width:0;padding:16px 14px 14px;background:#f1e6c8;color:#372b1f;box-shadow:2px 5px 7px rgba(42,29,17,.3),inset 0 0 24px rgba(155,115,66,.11);transform:rotate(var(--angle,0deg));pointer-events:auto}
     .paper:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,transparent 0 18px,rgba(106,72,31,.017) 19px 20px)}
     .paper .pin{position:absolute;left:50%;top:-7px;width:13px;height:13px;border:1px solid rgba(83,47,20,.65);border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff8dc 0 9%,#bd3e2b 18%,#8a211a 70%);box-shadow:1px 3px 2px rgba(38,20,13,.42);transform:translateX(-50%)}
-    .official{width:40%;max-width:340px;min-width:0;top:4%;left:6.5%;--angle:-2deg;background:#f1e8d5;padding:16px 14px 15px;font-family:'Courier New',monospace;font-size:clamp(10px,1.15vw,14px)}
+    .official{width:40%;max-width:340px;min-width:0;top:4%;left:6.5%;--angle:-2deg;background:#f1e8d5;padding:16px 14px 15px;font-family:'Courier New',monospace;font-size:clamp(12px,calc(1.15vw + 2px),16px)}
     .official h2{font-family:Georgia,serif;font-size:clamp(14px,2.4vw,25px);font-weight:normal;line-height:1.05;margin:6px 0 9px;text-align:center;letter-spacing:.12em}
     .official .subhead{text-align:center;letter-spacing:.12em;font-size:11px}
     .official hr{border:0;border-top:1px solid #776653;margin:10px 0}
     .official p{margin:7px 0;line-height:1.48}
     .official .seal{border:1px solid #756049;padding:5px 6px;text-align:center;letter-spacing:.1em;font-size:11px}
-    .warning{top:7%;left:58%;width:33%;max-width:255px;--angle:4deg;background:#e9d3aa;font-family:'Courier New',monospace;font-size:clamp(10px,1.1vw,13px);line-height:1.5}
+    .warning{top:7%;left:58%;width:33%;max-width:255px;--angle:4deg;background:#e9d3aa;font-family:'Courier New',monospace;font-size:clamp(12px,calc(1.1vw + 2px),15px);line-height:1.5}
     .warning h3{font-size:clamp(13px,1.5vw,17px);margin:2px 0 7px;text-align:center;letter-spacing:.09em}
     .warning p{margin:7px 0}
     .notice-strip{border-top:2px double #654a2d;padding-top:7px;margin-top:9px;text-align:center}
-    .note{width:min(230px,42%);min-height:145px;padding:15px 13px 12px;font-family:'Comic Sans MS','Apple Chancery','Nanum Pen Script',cursive,sans-serif;font-size:clamp(12px,1.4vw,16px);line-height:1.42;overflow-wrap:anywhere;transition:box-shadow .12s;touch-action:none}
-    .note .memo-head{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:16px;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid rgba(83,65,35,.23);font-size:clamp(10px,1.05vw,12px);font-family:'Courier New',monospace;font-weight:700;letter-spacing:.015em}
-    .note .en{white-space:pre-line;margin:0 0 8px;font-weight:600}
-    .note .ko{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:.82em;line-height:1.45;white-space:pre-line;opacity:.83}
-    .note .memo-text{white-space:pre-wrap;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(12px,1.35vw,15px);line-height:1.5;margin:0}
+    .note{width:min(230px,42%);min-height:170px;padding:15px 13px 12px;font-family:'Comic Sans MS','Apple Chancery',cursive,sans-serif;font-size:clamp(15px,calc(1.4vw + 2.7px),19px);line-height:1.42;overflow-wrap:anywhere;transition:box-shadow .12s;touch-action:none}
+    .note .memo-head{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:19px;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid rgba(83,65,35,.23);font-size:clamp(13px,calc(1.05vw + 2.7px),15px);font-family:'Courier New',monospace;font-weight:700;letter-spacing:.015em}
+    .note .en{white-space:pre-line;margin:0 0 8px;font-weight:600;line-height:1.32}
+    .note .ko{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(13px,calc(1.2vw + 2.7px),16px);line-height:1.46;white-space:pre-line;opacity:.88}
+    .note .memo-text{white-space:pre-wrap;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(15px,calc(1.35vw + 2.7px),18px);line-height:1.5;margin:0}
     .note.jason{background:#f4daa5;--angle:-3deg}
     .note.dan{background:#d7dfd0;--angle:3deg}
     .note.user{background:var(--paper-color,#f6e3a4);cursor:grab;box-shadow:2px 5px 7px rgba(42,29,17,.3),inset 0 0 16px rgba(135,106,64,.08)}
@@ -52,6 +56,12 @@
     .note.user.selected{box-shadow:0 0 0 2px #684129,4px 7px 9px rgba(42,29,17,.4);z-index:51!important}
     .note .tear-off{background:transparent;border:0;color:#553e2a;font-size:18px;line-height:1;padding:1px 4px;margin:-5px -6px -3px 0;touch-action:manipulation}
     .note .tear-off:focus-visible,.board-tools button:focus-visible,.writer button:focus-visible,.writer textarea:focus-visible,.writer input:focus-visible{outline:2px solid #a94b2d;outline-offset:3px}
+    /* Font preview: English notes use the selected Latin handwriting font;
+       Korean keeps the system fallback so it remains readable. */
+    body.handwriting .note.jason .en{font-family:'Nothing You Could Do','Comic Sans MS',cursive;font-size:clamp(19px,calc(1.65vw + 6px),23px);font-weight:400;line-height:1.33}
+    body.handwriting .note.dan .en{font-family:'Square Peg','Comic Sans MS',cursive;font-size:clamp(26px,calc(2vw + 8px),31px);font-weight:400;line-height:1.06}
+    body.handwriting .note.jason .memo-head span{font-family:'Nothing You Could Do','Comic Sans MS',cursive;font-size:19px;font-weight:400;line-height:1.15}
+    body.handwriting .note.dan .memo-head span{font-family:'Square Peg','Comic Sans MS',cursive;font-size:27px;font-weight:400;line-height:1}
     .note .pin{background:radial-gradient(circle at 30% 28%,#fff8dc 0 9%,#b0442a 18%,#8a211a 70%)}
     .note.dan .pin{background:radial-gradient(circle at 30% 28%,#f5f5de 0 9%,#52768c 18%,#2b4f62 70%)}
     .note.user .pin{background:radial-gradient(circle at 30% 28%,#fff9ec 0 9%,#8d8146 18%,#585022 70%)}
@@ -60,15 +70,18 @@
     .board-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 4px 0;color:#eadab5;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:12px}
     .board-tools button{border:1px solid #d0b183;padding:9px 14px;background:#4b392a;color:#f4dfb2;box-shadow:inset 1px 1px rgba(255,255,255,.13),2px 2px 0 rgba(0,0,0,.22);text-transform:uppercase;letter-spacing:.075em}
     .board-tools button:active{transform:translate(1px,1px)}
+    .board-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .board-tools #fontToggle[aria-pressed="true"]{background:#ddc79c;color:#3e2c1d;border-color:#c5a877}
+    .board-tools #fontToggle{white-space:nowrap}
     .writer{position:relative;margin:30px auto 0;max-width:740px;padding:24px 24px 21px;background:#eadab8;border:1px solid #b49a6b;box-shadow:2px 5px 0 #53422b,4px 9px 16px rgba(10,7,4,.32);transform:rotate(-.3deg)}
     .writer:before,.writer:after{content:'';position:absolute;top:-12px;width:85px;height:24px;background:rgba(225,213,170,.66);border:1px solid rgba(102,77,52,.18);transform:rotate(-11deg)}
     .writer:before{left:15%}.writer:after{right:10%;transform:rotate(13deg)}
     .writer h2{margin:1px 0 3px;font-size:clamp(21px,3vw,29px);font-weight:normal;letter-spacing:.05em}
-    .writer .instructions{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;margin:5px 0 18px;line-height:1.5;color:#66533f}
+    .writer .instructions{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;margin:5px 0 18px;line-height:1.5;color:#66533f}
     .write-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:14px}
     .field{display:flex;flex-direction:column;gap:5px}
     .field label{font:700 12px 'Courier New',monospace;letter-spacing:.08em;color:#654a30}
-    .writer input[type=text],.writer textarea{width:100%;border:1px solid #897457;border-bottom:2px solid #9d825b;border-radius:0;background:#fff7e4;padding:10px 11px;line-height:1.6;color:#2c251d;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;resize:vertical}
+    .writer input[type=text],.writer textarea{width:100%;border:1px solid #897457;border-bottom:2px solid #9d825b;border-radius:0;background:#fff7e4;padding:10px 11px;line-height:1.6;color:#2c251d;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;resize:vertical}
     .writer textarea{min-height:104px;max-height:240px}
     .writer .footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
     .swatches{display:flex;align-items:center;gap:7px}
@@ -85,19 +98,23 @@
       .hall{padding:21px 8px 48px}
       .site-head h1{font-size:27px;letter-spacing:.025em}
       .board-frame{padding:12px}
-      .cork{height:1230px}
-      .official{width:46%;left:4%;top:3.5%;padding:11px 8px;font-size:10px}
+      .cork{height:1350px}
+      .official{width:46%;left:4%;top:3.5%;padding:11px 8px;font-size:12px}
       .official h2{font-size:15px}
       .official .subhead,.official .seal{font-size:8px}
-      .warning{width:42%;left:54%;top:5%;padding:12px 8px;font-size:10px}
+      .warning{width:42%;left:54%;top:5%;padding:12px 8px;font-size:12px}
       .warning h3{font-size:13px}
       .paper .pin{width:11px;height:11px}
-      .note{width:43%;padding:14px 9px 11px;min-height:170px;font-size:12px}
-      .note .memo-head{font-size:10px;display:block}
-      .note .en{font-size:12px}
-      .note .ko{font-size:10.5px}
-      .note.user{min-height:148px}
-      .note .memo-text{font-size:12px}
+      .note{width:44%;padding:14px 9px 11px;min-height:205px;font-size:15px}
+      .note .memo-head{font-size:13px;display:block}
+      .note .en{font-size:15px}
+      .note .ko{font-size:13px}
+      .note.user{min-height:175px}
+      .note .memo-text{font-size:15px}
+      body.handwriting .note.jason .en{font-size:19px}
+      body.handwriting .note.dan .en{font-size:26px}
+      body.handwriting .note.jason .memo-head span{font-size:18px}
+      body.handwriting .note.dan .memo-head span{font-size:25px}
       .writer{padding:22px 15px 15px;margin-top:26px}
       .write-grid{grid-template-columns:1fr}
       .writer .footer{align-items:flex-start}
@@ -143,7 +160,10 @@
       </div>
       <div class="board-tools">
         <span>JASON &nbsp; · &nbsp; DAN</span>
-        <button id="shuffle" type="button">다른 메모 보기 ↻</button>
+        <div class="board-actions">
+          <button id="fontToggle" type="button" aria-pressed="true">손글씨 끄기</button>
+          <button id="shuffle" type="button">다른 메모 보기 ↻</button>
+        </div>
       </div>
     </section>
 
@@ -191,6 +211,8 @@
       const alias = document.getElementById('alias');
       const message = document.getElementById('message');
       const remaining = document.getElementById('remaining');
+      const fontToggle = document.getElementById('fontToggle');
+      document.body.classList.add('handwriting');
       let chosenColor = '#f6e3a4';
       let isPlacing = false;
       let pending = null;
@@ -286,7 +308,7 @@
         sceneLayer.replaceChildren();
         const pick=[...SCENES];
         for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]]}
-        const slots=[{jy:34,dy:39,jx:8,dx:55},{jy:65,dy:70,jx:14,dx:54}];
+        const slots=[{jy:32,dy:36,jx:8,dx:55},{jy:68,dy:70,jx:14,dx:54}];
         pick.slice(0,2).forEach((scene,i)=>{
           const p=slots[i];
           const a=makePaper({type:'jason',head:'Jason',x:p.jx,y:p.jy,angle:-3,en:scene.j.en,ko:scene.j.ko});
@@ -384,6 +406,11 @@
         chosenColor=btn.dataset.color;
         document.querySelectorAll('.swatch').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
       }));
+      fontToggle.addEventListener('click',()=>{
+        const enabled=document.body.classList.toggle('handwriting');
+        fontToggle.textContent=enabled?'손글씨 끄기':'손글씨 켜기';
+        fontToggle.setAttribute('aria-pressed',String(enabled));
+      });
       document.getElementById('shuffle').addEventListener('click',()=>{shuffleScenes();status.textContent='제이슨과 댄의 다른 메모를 꺼냈어. 내 메모는 그대로야.'});
       window.addEventListener('resize',()=>document.querySelectorAll('.note.user').forEach(el=>{
         const idx=[...visitorLayer.children].indexOf(el);

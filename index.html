@@ -1,423 +1,120 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#544332">
-  <meta name="description" content="2007년 피츠버그 프렌드십의 오래된 주택을 개조한 아파트, 주민 공용 코르크 게시판.">
-  <title>Friendship · Residents' Notice Board · 2007</title>
-  <!-- Jason: Nothing You Could Do / Dan: Square Peg (Latin handwriting only) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Square+Peg&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#30291f;--muted:#705b44;--wood:#5e3420;--wood-light:#a66f40;--cork:#b98e62;--paper:#f5eacb}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-width:290px;background-color:#514334;background-image:linear-gradient(90deg,rgba(32,24,15,.28) 1px,transparent 1px),repeating-linear-gradient(0deg,rgba(245,228,195,.025) 0 2px,transparent 2px 16px),radial-gradient(ellipse at 50% 24%,#76644e 0%,#483b2f 72%,#30291f 100%);background-size:47px 100%,auto,auto;color:var(--ink);font-family:Georgia,'Noto Serif KR',serif}
-    button,input,textarea{font:inherit}
-    button{cursor:pointer}
-    a{color:inherit}
-    .hall{max-width:1090px;margin:0 auto;padding:32px 18px 76px}
-    .site-head{text-align:center;color:#eadcc0;text-shadow:0 2px 2px #302115;letter-spacing:.05em;margin:0 0 18px}
-    .site-head .pretitle{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-    .site-head h1{font-size:clamp(25px,4vw,42px);font-weight:normal;letter-spacing:.08em;margin:7px 0 4px;text-transform:uppercase}
-    .site-head p{margin:0;font-family:Arial,'Apple SD Gothic Neo',sans-serif;font-size:12px;letter-spacing:.13em;color:#dbcaac}
-    .shelf{max-width:940px;margin:auto}
-    .board-frame{position:relative;padding:clamp(13px,2.3vw,24px);border:3px solid #301c12;background:repeating-linear-gradient(102deg,#5c321e 0 5px,#814c2a 7px 13px,#ad7041 15px 20px,#774626 25px 30px);box-shadow:inset 0 0 0 3px #b7824e,inset 0 0 0 8px #462617,0 14px 20px rgba(10,6,4,.55),0 35px 45px rgba(10,6,4,.25)}
-    .board-frame:before,.board-frame:after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 33% 29%,#eadac0,#99734a 44%,#402d1c 70%);box-shadow:1px 1px 3px #2f2116}
-    .board-frame:before{top:7px;left:7px}.board-frame:after{right:7px;bottom:7px}
-    .cork{height:905px;position:relative;overflow:hidden;isolation:isolate;background-color:var(--cork);background-image:radial-gradient(circle at 15% 18%,rgba(255,229,173,.45) 0 1px,transparent 1.8px),radial-gradient(circle at 75% 68%,rgba(69,48,27,.24) 0 .9px,transparent 1.7px),repeating-linear-gradient(27deg,rgba(102,70,41,.065) 0 1px,transparent 1px 10px),repeating-linear-gradient(112deg,rgba(253,230,187,.08) 0 2px,transparent 2px 13px),radial-gradient(ellipse at 50% 40%,#caa47a,#b28657 90%);background-size:13px 18px,17px 15px,auto,auto,auto;border:2px solid #67472e;box-shadow:inset 1px 2px 18px rgba(55,33,13,.5)}
-    .cork.placing{cursor:crosshair;outline:3px dashed #efe0ab;outline-offset:-9px}
-    .wall-stamp{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-8deg);color:rgba(82,47,22,.12);font-size:clamp(40px,8vw,104px);font-family:Georgia,serif;letter-spacing:.14em;pointer-events:none;white-space:nowrap}
-    .layer{position:absolute;inset:0;pointer-events:none}
-    .paper{position:absolute;width:29%;max-width:245px;min-width:0;padding:16px 14px 14px;background:#f1e6c8;color:#372b1f;box-shadow:2px 5px 7px rgba(42,29,17,.3),inset 0 0 24px rgba(155,115,66,.11);transform:rotate(var(--angle,0deg));pointer-events:auto}
-    .paper:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(92deg,transparent 0 18px,rgba(106,72,31,.017) 19px 20px)}
-    .paper .pin{position:absolute;left:50%;top:-7px;width:13px;height:13px;border:1px solid rgba(83,47,20,.65);border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff8dc 0 9%,#bd3e2b 18%,#8a211a 70%);box-shadow:1px 3px 2px rgba(38,20,13,.42);transform:translateX(-50%)}
-    .official{width:40%;max-width:340px;min-width:0;top:4%;left:6.5%;--angle:-2deg;background:#f1e8d5;padding:16px 14px 15px;font-family:'Courier New',monospace;font-size:clamp(12px,calc(1.15vw + 2px),16px)}
-    .official h2{font-family:Georgia,serif;font-size:clamp(14px,2.4vw,25px);font-weight:normal;line-height:1.05;margin:6px 0 9px;text-align:center;letter-spacing:.12em}
-    .official .subhead{text-align:center;letter-spacing:.12em;font-size:11px}
-    .official hr{border:0;border-top:1px solid #776653;margin:10px 0}
-    .official p{margin:7px 0;line-height:1.48}
-    .official .seal{border:1px solid #756049;padding:5px 6px;text-align:center;letter-spacing:.1em;font-size:11px}
-    .warning{top:7%;left:58%;width:33%;max-width:255px;--angle:4deg;background:#e9d3aa;font-family:'Courier New',monospace;font-size:clamp(12px,calc(1.1vw + 2px),15px);line-height:1.5}
-    .warning h3{font-size:clamp(13px,1.5vw,17px);margin:2px 0 7px;text-align:center;letter-spacing:.09em}
-    .warning p{margin:7px 0}
-    .notice-strip{border-top:2px double #654a2d;padding-top:7px;margin-top:9px;text-align:center}
-    .note{width:min(230px,42%);min-height:170px;padding:15px 13px 12px;font-family:'Comic Sans MS','Apple Chancery',cursive,sans-serif;font-size:clamp(15px,calc(1.4vw + 2.7px),19px);line-height:1.42;overflow-wrap:anywhere;transition:box-shadow .12s;touch-action:none}
-    .note .memo-head{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:19px;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid rgba(83,65,35,.23);font-size:clamp(13px,calc(1.05vw + 2.7px),15px);font-family:'Courier New',monospace;font-weight:700;letter-spacing:.015em}
-    .note .en{white-space:pre-line;margin:0 0 8px;font-weight:600;line-height:1.32}
-    .note .ko{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(13px,calc(1.2vw + 2.7px),16px);line-height:1.46;white-space:pre-line;opacity:.88}
-    .note .memo-text{white-space:pre-wrap;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:clamp(15px,calc(1.35vw + 2.7px),18px);line-height:1.5;margin:0}
-    .note.jason{background:#f4daa5;--angle:-3deg}
-    .note.dan{background:#d7dfd0;--angle:3deg}
-    .note.user{background:var(--paper-color,#f6e3a4);cursor:grab;box-shadow:2px 5px 7px rgba(42,29,17,.3),inset 0 0 16px rgba(135,106,64,.08)}
-    .note.user:active{cursor:grabbing}
-    .note.user.selected{box-shadow:0 0 0 2px #684129,4px 7px 9px rgba(42,29,17,.4);z-index:51!important}
-    .note .tear-off{background:transparent;border:0;color:#553e2a;font-size:18px;line-height:1;padding:1px 4px;margin:-5px -6px -3px 0;touch-action:manipulation}
-    .note .tear-off:focus-visible,.board-tools button:focus-visible,.writer button:focus-visible,.writer textarea:focus-visible,.writer input:focus-visible{outline:2px solid #a94b2d;outline-offset:3px}
-    /* Font preview: English notes use the selected Latin handwriting font;
-       Korean keeps the system fallback so it remains readable. */
-    body.handwriting .note.jason .en{font-family:'Nothing You Could Do','Comic Sans MS',cursive;font-size:clamp(19px,calc(1.65vw + 6px),23px);font-weight:400;line-height:1.33}
-    body.handwriting .note.dan .en{font-family:'Square Peg','Comic Sans MS',cursive;font-size:clamp(26px,calc(2vw + 8px),31px);font-weight:400;line-height:1.06}
-    body.handwriting .note.jason .memo-head span{font-family:'Nothing You Could Do','Comic Sans MS',cursive;font-size:19px;font-weight:400;line-height:1.15}
-    body.handwriting .note.dan .memo-head span{font-family:'Square Peg','Comic Sans MS',cursive;font-size:27px;font-weight:400;line-height:1}
-    .note .pin{background:radial-gradient(circle at 30% 28%,#fff8dc 0 9%,#b0442a 18%,#8a211a 70%)}
-    .note.dan .pin{background:radial-gradient(circle at 30% 28%,#f5f5de 0 9%,#52768c 18%,#2b4f62 70%)}
-    .note.user .pin{background:radial-gradient(circle at 30% 28%,#fff9ec 0 9%,#8d8146 18%,#585022 70%)}
-    .place-banner{display:none;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 18px;background:#f7e2a7;border:1px solid #704c28;box-shadow:3px 4px 8px #64462a;color:#4f3520;font:bold 14px/1.45 'Apple SD Gothic Neo',sans-serif;text-align:center;z-index:100;pointer-events:none}
-    .placing .place-banner{display:block}
-    .board-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 4px 0;color:#eadab5;flex-wrap:wrap;font-family:'Courier New',monospace;font-size:12px}
-    .board-tools button{border:1px solid #d0b183;padding:9px 14px;background:#4b392a;color:#f4dfb2;box-shadow:inset 1px 1px rgba(255,255,255,.13),2px 2px 0 rgba(0,0,0,.22);text-transform:uppercase;letter-spacing:.075em}
-    .board-tools button:active{transform:translate(1px,1px)}
-    .board-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .board-tools #fontToggle[aria-pressed="true"]{background:#ddc79c;color:#3e2c1d;border-color:#c5a877}
-    .board-tools #fontToggle{white-space:nowrap}
-    .writer{position:relative;margin:30px auto 0;max-width:740px;padding:24px 24px 21px;background:#eadab8;border:1px solid #b49a6b;box-shadow:2px 5px 0 #53422b,4px 9px 16px rgba(10,7,4,.32);transform:rotate(-.3deg)}
-    .writer:before,.writer:after{content:'';position:absolute;top:-12px;width:85px;height:24px;background:rgba(225,213,170,.66);border:1px solid rgba(102,77,52,.18);transform:rotate(-11deg)}
-    .writer:before{left:15%}.writer:after{right:10%;transform:rotate(13deg)}
-    .writer h2{margin:1px 0 3px;font-size:clamp(21px,3vw,29px);font-weight:normal;letter-spacing:.05em}
-    .writer .instructions{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;margin:5px 0 18px;line-height:1.5;color:#66533f}
-    .write-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:14px}
-    .field{display:flex;flex-direction:column;gap:5px}
-    .field label{font:700 12px 'Courier New',monospace;letter-spacing:.08em;color:#654a30}
-    .writer input[type=text],.writer textarea{width:100%;border:1px solid #897457;border-bottom:2px solid #9d825b;border-radius:0;background:#fff7e4;padding:10px 11px;line-height:1.6;color:#2c251d;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;resize:vertical}
-    .writer textarea{min-height:104px;max-height:240px}
-    .writer .footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
-    .swatches{display:flex;align-items:center;gap:7px}
-    .swatches .label{font:11px 'Courier New',monospace;margin-right:4px;color:#65513d}
-    .swatch{width:30px;height:30px;border:1px solid #9e855e;border-radius:0;box-shadow:1px 2px rgba(66,47,27,.16);padding:0}
-    .swatch[aria-pressed=true]{outline:2px solid #432e1c;outline-offset:3px}
-    .paste{font:700 14px 'Courier New','Apple SD Gothic Neo',sans-serif;background:#593f2b;border:2px solid #3c281b;color:#f5e5c7;letter-spacing:.02em;padding:11px 17px;box-shadow:2px 2px 0 #b38e59}
-    .paste:disabled{opacity:.45;cursor:default}
-    .write-status{min-height:21px;margin:13px 0 0;color:#65442a;font:12px/1.5 'Apple SD Gothic Neo',sans-serif}
-    .fineprint{max-width:740px;margin:20px auto 0;color:#e7d6b9;text-align:center;font:12px/1.8 'Apple SD Gothic Neo',sans-serif}
-    .fineprint b{color:#fff0cc}
-    .small-stamp{font:11px 'Courier New',monospace;letter-spacing:.09em;margin:28px auto 0;text-align:center;color:#cfb48e}
-    @media(max-width:600px){
-      .hall{padding:21px 8px 48px}
-      .site-head h1{font-size:27px;letter-spacing:.025em}
-      .board-frame{padding:12px}
-      .cork{height:1350px}
-      .official{width:46%;left:4%;top:3.5%;padding:11px 8px;font-size:12px}
-      .official h2{font-size:15px}
-      .official .subhead,.official .seal{font-size:8px}
-      .warning{width:42%;left:54%;top:5%;padding:12px 8px;font-size:12px}
-      .warning h3{font-size:13px}
-      .paper .pin{width:11px;height:11px}
-      .note{width:44%;padding:14px 9px 11px;min-height:205px;font-size:15px}
-      .note .memo-head{font-size:13px;display:block}
-      .note .en{font-size:15px}
-      .note .ko{font-size:13px}
-      .note.user{min-height:175px}
-      .note .memo-text{font-size:15px}
-      body.handwriting .note.jason .en{font-size:19px}
-      body.handwriting .note.dan .en{font-size:26px}
-      body.handwriting .note.jason .memo-head span{font-size:18px}
-      body.handwriting .note.dan .memo-head span{font-size:25px}
-      .writer{padding:22px 15px 15px;margin-top:26px}
-      .write-grid{grid-template-columns:1fr}
-      .writer .footer{align-items:flex-start}
-      .board-tools{font-size:11px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.note{transition:none}}
-  </style>
+  <meta name="theme-color" content="#0b0d10">
+  <title>MEANS MOTIVE OMISSION — 2007 / Voicemail Study</title>
+  <meta name="description" content="2007년 피츠버그 프렌드십을 배경으로 한 폴더폰 인터랙티브 소개페이지 시안">
+  <link rel="stylesheet" href="styles.css">
+  <script src="messages.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="hall">
-    <header class="site-head">
-      <div class="pretitle">Pittsburgh, Pennsylvania · 2007</div>
-      <h1>Friendship</h1>
-      <p>RESIDENTS' NOTICE BOARD · COMMUNITY ENTRANCE</p>
-    </header>
+<div class="page-noise" aria-hidden="true"></div>
+<main class="layout">
+  <header class="site-heading">
+    <div class="eyebrow"><span class="live-dot"></span> PITTSBURGH, PA <span class="sep">/</span> 2007 <span class="sep">/</span> FRIENDSHIP</div>
+    <h1>MEANS<br>MOTIVE<br><em>OMISSION</em></h1>
+    <div class="heading-rule"></div>
+    <p class="dek">누군가의 부재중 전화.<br>녹음이 끝난 뒤에 남는 것들.</p>
+    <p class="mode-label">INTERACTIVE INTRODUCTION <span>—</span> PROTOTYPE 01</p>
+  </header>
 
-    <section class="shelf" aria-label="프렌드십 아파트 주민 게시판">
-      <div class="board-frame">
-        <div id="cork" class="cork" aria-label="메모를 붙일 수 있는 코르크 게시판">
-          <span class="wall-stamp" aria-hidden="true">FRIENDSHIP</span>
-          <div class="paper official" aria-label="주민 게시판 안내문">
-            <span class="pin"></span>
-            <div class="subhead">RESIDENTS ONLY</div>
-            <h2>NOTICE<br>BOARD</h2>
-            <hr>
-            <p>계단에 짐을 쌓아두지 마세요.</p>
-            <p>나갈 때 현관문 꼭 닫기!</p>
-            <p>할 말 있으면 메모 붙이세요. 오래된 종이는 알아서 정리합니다.</p>
-            <hr>
-            <div class="seal">FRIENDSHIP · PITTSBURGH</div>
+  <section class="display-area" aria-labelledby="device-title">
+    <div class="device-header">
+      <div>
+        <div class="small-label">SELECT DEVICE / VISUAL STUDY</div>
+        <h2 id="device-title">어느 폴더폰을 열어볼까?</h2>
+      </div>
+      <span class="year-chip">2007</span>
+    </div>
+
+    <div class="device-picker" role="group" aria-label="시연할 휴대전화 기종 선택">
+      <button class="device-option active" type="button" data-device="razr" aria-pressed="true">
+        <span class="device-option-number">01</span>
+        <span class="option-main">MOTOROLA <b>RAZR V3</b><small>댄의 개인폰 · 외형 시안</small></span>
+      </button>
+      <button class="device-option" type="button" data-device="blade" aria-pressed="false">
+        <span class="device-option-number">02</span>
+        <span class="option-main">SAMSUNG <b>SPH-A900</b><small>제이슨의 개인폰 · 외형 시안</small></span>
+      </button>
+    </div>
+
+    <div class="phone-scene">
+      <div class="caption-overlay" aria-live="polite" aria-atomic="true">
+        <div class="caption-meta"><span class="caption-dot"></span> <span id="captionStatus">VOICEMAIL / STANDBY</span></div>
+        <div class="caption-text" id="captionText" aria-label="재생 자막"></div>
+        <div class="caption-tracker" aria-hidden="true"><div id="captionProgress"></div></div>
+      </div>
+
+      <div class="phone-stage" id="phoneStage">
+        <div class="phone razr closed" id="phone" data-device="razr" aria-label="Motorola RAZR V3 폴더폰 모형">
+          <div class="open-lid" aria-hidden="false">
+            <div class="speaker-grill"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="phone-maker" id="phoneBrand">MOTOROLA</div>
+            <div class="screen-bezel">
+              <div class="lcd" id="lcd" aria-label="휴대전화 화면. 물리 버튼으로만 조작할 수 있습니다.">
+                <div class="lcd-status"><span class="signal">▮▮▮</span><span>12:08</span><span class="battery"><span></span></span></div>
+                <div class="lcd-title"><span id="screenTitle">VOICE MAIL</span><span id="screenCount">04 NEW</span></div>
+                <div class="lcd-main" id="lcdMain"></div>
+                <div class="lcd-softkeys"><span id="lcdLeftKey">BACK</span><span id="lcdRightKey">SELECT</span></div>
+              </div>
+            </div>
+            <div class="screen-mark" id="screenMark">MOTOROLA</div>
+            <div class="lid-glint" aria-hidden="true"></div>
           </div>
-          <div class="paper warning" aria-label="공용 배관 안내문">
-            <span class="pin"></span>
-            <h3>PLEASE NOTE</h3>
-            <p>OLD PLUMBING</p>
-            <p>여러 세대가 동시에 물을 사용하면 수압과 온수 공급이 불안정할 수 있습니다.</p>
-            <p class="notice-strip">BE CONSIDERATE</p>
+
+          <div class="hinge" aria-hidden="true"><span></span></div>
+
+          <div class="phone-base">
+            <div class="control-deck">
+              <div class="softkey-row">
+                <button type="button" class="softkey side-key" data-action="back" aria-label="뒤로 가기"><span class="softkey-label">BACK</span><span class="softkey-curve">↶</span></button>
+                <button type="button" class="softkey side-key" data-action="select" aria-label="현재 메시지 선택"><span class="softkey-label">SELECT</span><span class="softkey-curve">···</span></button>
+              </div>
+              <div class="navigation-row">
+                <span class="call-glyph" aria-hidden="true">☎</span>
+                <div class="nav-disc" aria-label="방향키와 OK 버튼">
+                  <button type="button" class="nav-button nav-up" data-action="up" aria-label="위 항목으로 이동"><span>▲</span></button>
+                  <button type="button" class="nav-button nav-down" data-action="down" aria-label="아래 항목으로 이동"><span>▼</span></button>
+                  <button type="button" class="nav-button nav-left" data-action="back" aria-label="이전 화면"><span>◀</span></button>
+                  <button type="button" class="nav-button nav-right" data-action="select" aria-label="현재 항목 선택"><span>▶</span></button>
+                  <button type="button" class="nav-ok" data-action="select" aria-label="OK, 선택"><b>OK</b></button>
+                </div>
+                <span class="end-glyph" aria-hidden="true">●</span>
+              </div>
+              <div class="number-pad" aria-hidden="true">
+                <span>1<small>◦</small></span><span>2<small>ABC</small></span><span>3<small>DEF</small></span>
+                <span>4<small>GHI</small></span><span>5<small>JKL</small></span><span>6<small>MNO</small></span>
+                <span>7<small>PQRS</small></span><span>8<small>TUV</small></span><span>9<small>WXYZ</small></span>
+                <span>✱<small></small></span><span>0<small>+</small></span><span>#<small></small></span>
+              </div>
+              <div class="base-speaker" aria-hidden="true">▰ ▰ ▰ ▰ ▰ ▰</div>
+            </div>
           </div>
-          <div id="sceneLayer" class="layer" aria-label="제이슨과 댄의 메모"></div>
-          <div id="visitorLayer" class="layer" aria-label="내가 붙인 메모"></div>
-          <div class="place-banner" id="placeBanner">게시판의 원하는 위치를 눌러 메모를 붙이세요.</div>
+
+          <button class="closed-face" id="openPhone" type="button" aria-label="닫힌 폴더폰 열기">
+            <span class="closed-speaker"></span>
+            <span class="closed-camera"></span>
+            <span class="closed-external"><span class="external-top">◖ ◖ ◖ <b>▰</b></span><strong>12:08</strong><small id="outerCount">04 VOICE MAILS</small></span>
+            <span class="closed-brand" id="closedBrand">MOTOROLA</span>
+            <span class="closed-bottom-detail"></span>
+            <span class="open-hint">TAP TO OPEN <span>↗</span></span>
+          </button>
         </div>
       </div>
-      <div class="board-tools">
-        <span>JASON &nbsp; · &nbsp; DAN</span>
-        <div class="board-actions">
-          <button id="fontToggle" type="button" aria-pressed="true">손글씨 끄기</button>
-          <button id="shuffle" type="button">다른 메모 보기 ↻</button>
-        </div>
+      <div class="phone-controls-under">
+        <span id="interactionNote">폴더폰을 누르면 열린다.</span>
+        <button type="button" id="closePhone" class="close-phone" disabled>플립 닫기 <span>×</span></button>
       </div>
-    </section>
+    </div>
 
-    <section class="writer" id="writer" aria-label="방문자 메모 작성">
-      <h2>Leave a note.</h2>
-      <p class="instructions">이 건물에 한마디 남겨봐. 메모지 색을 고른 다음 게시판에서 붙일 자리를 직접 정할 수 있어.</p>
-      <form id="noteForm" autocomplete="off">
-        <div class="write-grid">
-          <div class="field">
-            <label for="alias">NAME / 호칭</label>
-            <input id="alias" type="text" maxlength="20" placeholder="새 이웃" value="새 이웃">
-          </div>
-          <div class="field">
-            <label for="message">MESSAGE / 메모 내용 <span id="remaining">0/160</span></label>
-            <textarea id="message" maxlength="160" placeholder="입주민에게 남길 말을 적어주세요."></textarea>
-          </div>
-        </div>
-        <div class="footer">
-          <div class="swatches" role="group" aria-label="메모 색상 선택">
-            <span class="label">PAPER</span>
-            <button type="button" class="swatch" data-color="#f6e3a4" style="background:#f6e3a4" aria-label="노란 종이" aria-pressed="true"></button>
-            <button type="button" class="swatch" data-color="#f0c7be" style="background:#f0c7be" aria-label="분홍 종이" aria-pressed="false"></button>
-            <button type="button" class="swatch" data-color="#d8e5c6" style="background:#d8e5c6" aria-label="연두 종이" aria-pressed="false"></button>
-            <button type="button" class="swatch" data-color="#d3e3e7" style="background:#d3e3e7" aria-label="하늘색 종이" aria-pressed="false"></button>
-          </div>
-          <button class="paste" id="beginPlacement" type="submit">게시판에 붙이기 →</button>
-        </div>
-        <p class="write-status" id="status" role="status" aria-live="polite">메모를 붙인 뒤에도 드래그해서 위치를 바꿀 수 있어요.</p>
-      </form>
-    </section>
+    <div class="instructions"><span class="instruction-n">HOW TO USE</span><p><b>01</b> 폰을 눌러 연다 <span>·</span> <b>02</b> ▲ ▼로 이동한다 <span>·</span> <b>03</b> OK를 눌러 재생한다</p><p class="secondary-tip">액정 터치는 작동하지 않는다. PC에서는 ↑ ↓ / Enter / Esc도 가능.</p></div>
+    <div class="prototype-caveat"><span>NOTE</span> 메시지 4개와 자막은 기능 확인을 위한 임시 데이터다. 발신자·수신자·내용·기종 최종 선택은 미확정.</div>
+  </section>
 
-    <p class="fineprint"><b>개인 게시판</b> · 내가 쓴 메모는 이 브라우저에만 저장됩니다. 다른 사람에게 보이거나 운영자에게 전송되지 않습니다.<br>다른 기기에서 접속하거나 브라우저 데이터를 지우면 메모가 보이지 않을 수 있습니다.</p>
-    <div class="small-stamp">FRIENDSHIP, PA &nbsp; / &nbsp; EST. LONG BEFORE THE INTERNET</div>
-  </main>
-
-  <script>
-    (() => {
-      'use strict';
-      const KEY = 'friendship_2007_resident_notes_v1';
-      const board = document.getElementById('cork');
-      const sceneLayer = document.getElementById('sceneLayer');
-      const visitorLayer = document.getElementById('visitorLayer');
-      const form = document.getElementById('noteForm');
-      const status = document.getElementById('status');
-      const alias = document.getElementById('alias');
-      const message = document.getElementById('message');
-      const remaining = document.getElementById('remaining');
-      const fontToggle = document.getElementById('fontToggle');
-      document.body.classList.add('handwriting');
-      let chosenColor = '#f6e3a4';
-      let isPlacing = false;
-      let pending = null;
-      let myNotes = readNotes();
-      let maxZ = 30;
-
-      // 정리된 에피소드는 세계관에서 확정된 일화로 반영.
-      // 대사 예시와 생활 에피소드는 주민 게시판에 맞게 각색한 메모로 표시.
-      // 2007년에는 Jason으로 표시하며 Ez라는 이름은 사용하지 않는다.
-      const SCENES = [
-        {
-          title:'스튜어트 리틀',
-          j:{en:'Say hello to Stuart Little!',ko:'인사해. 스튜어트 리틀이야!'},
-          d:{en:'GET THAT THING AWAY FROM ME!',ko:'그거 당장 치워요!'}
-        },
-        {
-          title:'라따뚜이 (2007년 6월 이후)',
-          j:{en:'What? You liked Ratatouille.',ko:'왜? 너 라따뚜이는 재밌게 봤잖아.'},
-          d:{en:'THAT WAS A CARTOON!',ko:'그건 애니메이션이잖아요!'}
-        },
-        {
-          title:'온수 소동',
-          j:{en:'Third floor. Is the shower ever going to end?',ko:'3층. 샤워는 대체 언제 끝나는 거야?'},
-          d:{en:'I pay rent here, too.',ko:'저도 여기 월세 내고 살거든요.'}
-        },
-        {
-          title:'난방과 창문',
-          j:{en:'Turn the heat down before opening a window.',ko:'창문을 열기 전에 난방부터 좀 내려.'},
-          d:{en:'Then tell this building to pick a temperature.',ko:'그럼 이 집더러 온도 좀 일정하게 유지하라고 하세요.'}
-        },
-        {
-          title:'가짜 쥐 소동',
-          j:{en:'I think I saw a mouse. Come down to the second floor.',ko:'쥐가 나온 것 같은데. 2층으로 좀 내려와.'},
-          d:{en:'Is this another excuse to make me watch a horror movie?',ko:'또 공포영화 같이 보자고 그러는 거 아니죠?'}
-        }
-      ];
-
-      function readNotes(){
-        try{
-          const parsed=JSON.parse(localStorage.getItem(KEY)||'[]');
-          if(!Array.isArray(parsed))return [];
-          return parsed.filter(n=>n&&typeof n.text==='string'&&typeof n.id==='string').slice(0,100).map(n=>({
-            id:n.id,
-            alias:String(n.alias||'이웃').slice(0,20),
-            text:n.text.slice(0,160),
-            color:/^#[a-f0-9]{6}$/i.test(n.color)?n.color:'#f6e3a4',
-            x:clamp(Number(n.x)||0,0,95),
-            y:clamp(Number(n.y)||0,0,95),
-            angle:clamp(Number(n.angle)||0,-8,8)
-          }));
-        }catch(e){return []}
-      }
-      function saveNotes(){
-        try{localStorage.setItem(KEY,JSON.stringify(myNotes));return true}
-        catch(e){status.textContent='저장 공간에 접근할 수 없어 이 브라우저에서 메모가 유지되지 않을 수 있어요.';return false}
-      }
-      function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
-      function textNode(tag,cls,str){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=str;return el}
-      function makePaper({type,x,y,angle,head,en,ko,id,text,color}){
-        const article=document.createElement('article');
-        article.className=`paper note ${type}`;
-        article.style.left=`${x}%`;
-        article.style.top=`${y}%`;
-        article.style.setProperty('--angle', `${angle}deg`);
-        if(type==='user')article.style.setProperty('--paper-color',color);
-        article.setAttribute('aria-label',head+' 메모');
-        article.appendChild(textNode('i','pin',''));
-        const top=textNode('div','memo-head','');
-        top.appendChild(textNode('span','',head));
-        if(type==='user'){
-          const tear=textNode('button','tear-off','×');
-          tear.type='button';tear.title='내 메모 떼어내기';tear.setAttribute('aria-label',head+' 메모 삭제');
-          tear.addEventListener('pointerdown',e=>e.stopPropagation());
-          tear.addEventListener('click',e=>{
-            e.stopPropagation();
-            if(window.confirm('이 메모를 게시판에서 떼어낼까요?')){
-              myNotes=myNotes.filter(n=>n.id!==id);saveNotes();renderVisitors();
-              status.textContent='메모를 떼어냈어.';
-            }
-          });
-          top.appendChild(tear);
-        }
-        article.appendChild(top);
-        if(type==='user')article.appendChild(textNode('p','memo-text',text));
-        else{
-          article.appendChild(textNode('p','en',en));
-          article.appendChild(textNode('div','ko',ko));
-        }
-        if(type==='user')makeDraggable(article,id);
-        return article;
-      }
-      function shuffleScenes(){
-        sceneLayer.replaceChildren();
-        const pick=[...SCENES];
-        for(let i=pick.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pick[i],pick[j]]=[pick[j],pick[i]]}
-        const slots=[{jy:32,dy:36,jx:8,dx:55},{jy:68,dy:70,jx:14,dx:54}];
-        pick.slice(0,2).forEach((scene,i)=>{
-          const p=slots[i];
-          const a=makePaper({type:'jason',head:'Jason',x:p.jx,y:p.jy,angle:-3,en:scene.j.en,ko:scene.j.ko});
-          const b=makePaper({type:'dan',head:'Dan',x:p.dx,y:p.dy,angle:3,en:scene.d.en,ko:scene.d.ko});
-          a.title=scene.title;b.title=scene.title;
-          sceneLayer.append(a,b);
-        });
-      }
-      function renderVisitors(){
-        visitorLayer.replaceChildren();
-        myNotes.forEach(n=>{
-          const el=makePaper({type:'user',head:n.alias,x:n.x,y:n.y,angle:n.angle,id:n.id,text:n.text,color:n.color});
-          visitorLayer.appendChild(el);
-          constrainElement(el,n,false);
-        });
-      }
-      function constrainElement(el,model,save){
-        const maxX=Math.max(0,100-el.offsetWidth/board.clientWidth*100-1);
-        const maxY=Math.max(0,100-el.offsetHeight/board.clientHeight*100-1);
-        const x=clamp(model.x,0,maxX),y=clamp(model.y,0,maxY);
-        el.style.left=x+'%';el.style.top=y+'%';
-        if(save){model.x=x;model.y=y;saveNotes()}
-      }
-      function makeDraggable(el,id){
-        let drag=null;
-        el.tabIndex=0;
-        el.title='마우스나 손가락으로 이동할 수 있어요';
-        el.addEventListener('pointerdown',event=>{
-          if(event.target.closest('button'))return;
-          if(event.button!==0)return;
-          const model=myNotes.find(n=>n.id===id);
-          if(!model)return;
-          maxZ++;el.style.zIndex=maxZ;
-          document.querySelectorAll('.note.user').forEach(n=>n.classList.remove('selected'));
-          el.classList.add('selected');
-          drag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,moved:false};
-          el.setPointerCapture(event.pointerId);
-          event.preventDefault();
-        });
-        el.addEventListener('pointermove',event=>{
-          if(!drag||event.pointerId!==drag.pointerId)return;
-          const dx=(event.clientX-drag.startX)/board.clientWidth*100;
-          const dy=(event.clientY-drag.startY)/board.clientHeight*100;
-          if(Math.abs(dx)+Math.abs(dy)>.3)drag.moved=true;
-          const maxX=Math.max(0,100-el.offsetWidth/board.clientWidth*100-1);
-          const maxY=Math.max(0,100-el.offsetHeight/board.clientHeight*100-1);
-          el.style.left=clamp(drag.x+dx,0,maxX)+'%';
-          el.style.top=clamp(drag.y+dy,0,maxY)+'%';
-        });
-        function finish(event){
-          if(!drag||event.pointerId!==drag.pointerId)return;
-          const model=myNotes.find(n=>n.id===id);
-          if(model){model.x=parseFloat(el.style.left);model.y=parseFloat(el.style.top);saveNotes()}
-          if(drag.moved)status.textContent='메모 위치를 저장했어.';
-          drag=null;
-        }
-        el.addEventListener('pointerup',finish);
-        el.addEventListener('pointercancel',finish);
-        el.addEventListener('keydown',event=>{
-          const model=myNotes.find(n=>n.id===id);if(!model)return;
-          const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-          const delta=directions[event.key];if(!delta)return;
-          event.preventDefault();model.x+=delta[0]*2;model.y+=delta[1]*2;constrainElement(el,model,true);
-        });
-      }
-      function togglePlacement(value){
-        isPlacing=value;board.classList.toggle('placing',value);
-        document.getElementById('beginPlacement').textContent=value?'위치 지정 취소':'게시판에 붙이기 →';
-        if(value){status.textContent='게시판의 원하는 빈 곳을 눌러 메모를 붙여줘.';board.scrollIntoView({behavior:'smooth',block:'center'});}
-        else status.textContent='메모 위치 지정을 취소했어.';
-      }
-      form.addEventListener('submit',event=>{
-        event.preventDefault();
-        if(isPlacing){pending=null;togglePlacement(false);return}
-        const text=message.value.trim();
-        if(!text){status.textContent='메모 내용을 먼저 적어줘.';message.focus();return}
-        pending={alias:alias.value.trim().slice(0,20)||'이웃',text:text.slice(0,160),color:chosenColor};
-        togglePlacement(true);
-      });
-      board.addEventListener('click',event=>{
-        if(!isPlacing||!pending)return;
-        if(event.target.closest('.paper'))return;
-        const r=board.getBoundingClientRect();
-        const note={...pending,id:'note-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),x:(event.clientX-r.left)/r.width*100,y:(event.clientY-r.top)/r.height*100,angle:Math.floor(Math.random()*9)-4};
-        myNotes.push(note);renderVisitors();
-        const el=visitorLayer.lastElementChild;
-        constrainElement(el,note,true);
-        saveNotes();
-        pending=null;togglePlacement(false);message.value='';remaining.textContent='0/160';
-        status.textContent='메모를 게시판에 붙였어! 끌어서 위치를 바꿀 수도 있어.';
-        el.scrollIntoView({behavior:'smooth',block:'nearest'});
-      });
-      message.addEventListener('input',()=>{remaining.textContent=message.value.length+'/160'});
-      document.querySelectorAll('.swatch').forEach(btn=>btn.addEventListener('click',()=>{
-        chosenColor=btn.dataset.color;
-        document.querySelectorAll('.swatch').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
-      }));
-      fontToggle.addEventListener('click',()=>{
-        const enabled=document.body.classList.toggle('handwriting');
-        fontToggle.textContent=enabled?'손글씨 끄기':'손글씨 켜기';
-        fontToggle.setAttribute('aria-pressed',String(enabled));
-      });
-      document.getElementById('shuffle').addEventListener('click',()=>{shuffleScenes();status.textContent='제이슨과 댄의 다른 메모를 꺼냈어. 내 메모는 그대로야.'});
-      window.addEventListener('resize',()=>document.querySelectorAll('.note.user').forEach(el=>{
-        const idx=[...visitorLayer.children].indexOf(el);
-        if(idx>=0&&myNotes[idx])constrainElement(el,myNotes[idx],false);
-      }));
-      shuffleScenes();renderVisitors();
-    })();
-  </script>
+  <footer class="site-footer"><span>MEANS MOTIVE OMISSION</span><span>AN INTERACTIVE PROLOGUE STUDY</span><span>2007 / PITTSBURGH</span></footer>
+</main>
 </body>
 </html>

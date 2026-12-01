@@ -63,7 +63,7 @@
     lcdRightKey.textContent='PLAY';
     const wrap=document.createElement('div');
     wrap.className='playing-screen';
-    const lines=[['now-playing','▶ PLAYING'],['playing-number',message.label],['playing-indicator','◖◖◖  ·  ·  ·'],['playing-tiny','NO AUDIO / CAPTIONS ONLY']];
+    const lines=[['now-playing','▶ PLAYING'],['playing-number',message.label]];
     for(const [className,value] of lines){const el=document.createElement('div');el.className=className;el.textContent=value;wrap.append(el)}
     lcdMain.replaceChildren(wrap);
   }

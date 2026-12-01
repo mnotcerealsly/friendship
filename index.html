@@ -18,7 +18,7 @@
     <h1>MEANS<br>MOTIVE<br><em>OMISSION</em></h1>
     <div class="heading-rule"></div>
     <p class="dek">누군가의 부재중 전화.<br>녹음이 끝난 뒤에 남는 것들.</p>
-    <p class="mode-label">INTERACTIVE INTRODUCTION <span>—</span> PROTOTYPE 01</p>
+    <p class="mode-label">INTERACTIVE INTRODUCTION <span>—</span> PROTOTYPE 02</p>
   </header>
 
   <section class="display-area" aria-labelledby="device-title">
@@ -42,11 +42,6 @@
     </div>
 
     <div class="phone-scene">
-      <div class="caption-overlay" aria-live="polite" aria-atomic="true">
-        <div class="caption-meta"><span class="caption-dot"></span> <span id="captionStatus">VOICEMAIL / STANDBY</span></div>
-        <div class="caption-text" id="captionText" aria-label="재생 자막"></div>
-        <div class="caption-tracker" aria-hidden="true"><div id="captionProgress"></div></div>
-      </div>
 
       <div class="phone-stage" id="phoneStage">
         <div class="phone razr closed" id="phone" data-device="razr" aria-label="Motorola RAZR V3 폴더폰 모형">
@@ -58,6 +53,11 @@
                 <div class="lcd-status"><span class="signal">▮▮▮</span><span>12:08</span><span class="battery"><span></span></span></div>
                 <div class="lcd-title"><span id="screenTitle">VOICE MAIL</span><span id="screenCount">04 NEW</span></div>
                 <div class="lcd-main" id="lcdMain"></div>
+                <div class="lcd-captions" id="captionPanel" aria-label="휴대전화 화면 속 음성메시지 자막">
+                  <div class="lcd-caption-status"><span class="lcd-playing-led" aria-hidden="true"></span><span id="captionStatus">VOICEMAIL / STANDBY</span></div>
+                  <div class="caption-text" id="captionText" role="status" aria-live="polite" aria-atomic="true"></div>
+                  <div class="caption-tracker" aria-hidden="true"><div id="captionProgress"></div></div>
+                </div>
                 <div class="lcd-softkeys"><span id="lcdLeftKey">BACK</span><span id="lcdRightKey">SELECT</span></div>
               </div>
             </div>
@@ -111,7 +111,7 @@
     </div>
 
     <div class="instructions"><span class="instruction-n">HOW TO USE</span><p><b>01</b> 폰을 눌러 연다 <span>·</span> <b>02</b> ▲ ▼로 이동한다 <span>·</span> <b>03</b> OK를 눌러 재생한다</p><p class="secondary-tip">액정 터치는 작동하지 않는다. PC에서는 ↑ ↓ / Enter / Esc도 가능.</p></div>
-    <div class="prototype-caveat"><span>NOTE</span> 메시지 4개와 자막은 기능 확인을 위한 임시 데이터다. 발신자·수신자·내용·기종 최종 선택은 미확정.</div>
+    <div class="prototype-caveat"><span>NOTE</span> 자막은 휴대전화 LCD 안에 표시된다. 메시지 4개와 자막은 기능 확인을 위한 임시 데이터다. 발신자·수신자·내용·기종 최종 선택은 미확정.</div>
   </section>
 
   <footer class="site-footer"><span>MEANS MOTIVE OMISSION</span><span>AN INTERACTIVE PROLOGUE STUDY</span><span>2007 / PITTSBURGH</span></footer>

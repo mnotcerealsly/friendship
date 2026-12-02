@@ -79,9 +79,38 @@ window.PHONE_MESSAGES = {
     ],
     "voicemail": [
       {
+        "id": "vm-1",
         "number": 1,
         "label": "MESSAGE 01",
-        "pending": true
+        "sender": "댄",
+        "receivedAt": "2007.02.14 5:42 PM",
+        "timeout": false,
+        "captions": [
+          {
+            "text": "제이슨, 저녁 먹으러 온다고 했죠?",
+            "durationMs": 2500
+          },
+          {
+            "text": "초대한 적은 없는데요.",
+            "durationMs": 1800
+          },
+          {
+            "text": "그리고 제 냉장고 좀 그만 뒤져요.",
+            "durationMs": 2700
+          },
+          {
+            "text": "…아, 그래도 올 거면 파르미지아노 레지아노 좀 사 와요.",
+            "durationMs": 4500
+          },
+          {
+            "text": "지난번처럼 초록색 통에 든 가루 치즈 말고요.",
+            "durationMs": 3400
+          },
+          {
+            "text": "그건 아예 다른 거니까!",
+            "durationMs": 1900
+          }
+        ]
       },
       {
         "id": "vm-2",
@@ -141,51 +170,31 @@ window.PHONE_MESSAGES = {
         "captions": [
           {
             "text": "아, 제이슨. 이제야 문자 봤어요.",
-            "durationMs": 3000
+            "durationMs": 2500
           },
           {
-            "text": "목욕하고 있었거든요. 당연히 전화기는 다른 방에 있었고요.",
-            "durationMs": 4800
+            "text": "목욕 중이었거든요.",
+            "durationMs": 1700
           },
           {
-            "text": "근데 말이죠, 이 건물 배관이 형편없다는 이유로",
-            "durationMs": 4200
-          },
-          {
-            "text": "제가 목욕을 일찍 끝내야 한다는 건 좀 이상하지 않아요?",
+            "text": "근데 온수가 안 나오는 건 배관 문제지, 제 잘못은 아니잖아요?",
             "durationMs": 4600
           },
           {
-            "text": "한 사람이 정상적으로 목욕하는 동안",
-            "durationMs": 3200
+            "text": "참, 목욕 끝나고 샤워도 했어요.",
+            "durationMs": 2600
           },
           {
-            "text": "다른 사람은 온수도 못 쓴다면 그건 설비 문제잖아요.",
-            "durationMs": 4300
+            "text": "아주 개운하네요.",
+            "durationMs": 1500
           },
           {
-            "text": "제 잘못이 아니라.",
-            "durationMs": 2000
+            "text": "그쪽도 씻었길 바라요.",
+            "durationMs": 1800
           },
           {
-            "text": "그리고 참고로 전 익사하지 않았어요.",
-            "durationMs": 3300
-          },
-          {
-            "text": "목욕 끝나고 샤워까지 했거든요.",
-            "durationMs": 3000
-          },
-          {
-            "text": "아주 개운하네요, 정말.",
-            "durationMs": 2300
-          },
-          {
-            "text": "아무튼 샤워는 잘하셨길 바라요.",
-            "durationMs": 3000
-          },
-          {
-            "text": "좋은 하루 보내세요, 제이슨.",
-            "durationMs": 2800
+            "text": "좋은 하루 보내요, 제이슨.",
+            "durationMs": 2200
           }
         ]
       }

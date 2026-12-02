@@ -1,40 +1,123 @@
-/*
- * 모든 대사와 메시지 정보는 기능 확인용 임시 예시입니다.
- * 정식 설정의 과거 사건, 발신자, 수신자를 확정하지 않습니다.
- * 실제 원고를 정한 후 이 파일에서만 교체하세요.
- */
-window.VOICEMAIL_DATA = [
-  {
-    id: 'vm-01', label: 'MESSAGE 01', sender: 'UNKNOWN', receivedAt: '—',
-    captions: [
-      { text: '첫 번째 메시지가 재생됩니다.', durationMs: 1850 },
-      { text: '실제 제이슨·댄의 대사는 이곳에 나중에 넣으면 돼.', durationMs: 3200 },
-      { text: '소리는 없지만 자막이 차례로 나타났다가 사라집니다.', durationMs: 3000 }
+/* Confirmed Korean inbox content. Relative dates and clock times are provisional. */
+window.PHONE_MESSAGES = {
+  "razr": {
+    "sms": [
+      {
+        "id": "zorro-reply",
+        "from": "JASON",
+        "receivedAt": "오늘 10:17 AM",
+        "text": "알았어, 조로."
+      },
+      {
+        "id": "zorro-start",
+        "from": "JASON",
+        "receivedAt": "오늘 10:12 AM",
+        "text": "진정해, 조로. 아무도 너한테 칼 안 쥐여 줄 거니까."
+      },
+      {
+        "id": "duty",
+        "from": "JASON",
+        "receivedAt": "어제 8:50 PM",
+        "text": "오후 9시 30분\n뒷문\n토러스\n서류 지참"
+      }
+    ],
+    "voicemail": [
+      {
+        "id": "vm-1",
+        "number": 1,
+        "label": "MESSAGE 01",
+        "sender": "제이슨",
+        "receivedAt": "어제 8:52 PM",
+        "timeout": false,
+        "captions": [
+          {
+            "text": "댄, 물건 받는 장소가 뒤쪽으로 바뀌었어.",
+            "durationMs": 3600
+          },
+          {
+            "text": "뭐든 인수하기 전에 서류부터 확인해.",
+            "durationMs": 3500
+          },
+          {
+            "text": "안 맞는 게 있으면 그대로 두고 나한테 전화해.",
+            "durationMs": 4200
+          },
+          {
+            "text": "그놈 말에 넘어가지 말고.",
+            "durationMs": 2500
+          }
+        ]
+      }
     ]
   },
-  {
-    id: 'vm-02', label: 'MESSAGE 02', sender: 'UNKNOWN', receivedAt: '—',
-    captions: [
-      { text: '두 번째 메시지입니다.', durationMs: 1900 },
-      { text: '방향키와 OK를 누르는 방식으로만 선택할 수 있습니다.', durationMs: 3000 }
-    ]
-  },
-  {
-    id: 'vm-03', label: 'MESSAGE 03', sender: 'UNKNOWN', receivedAt: '—',
-    captions: [
-      { text: '메시지별로 자막 구간을 여러 개 지정할 수 있어요.', durationMs: 2850 },
-      { text: '이것도 아직 시연용 문구입니다.', durationMs: 2200 }
-    ]
-  },
-  {
-    id: 'vm-04', label: 'MESSAGE 04', sender: 'UNKNOWN', receivedAt: '—',
-    captions: [
-      { text: '네 번째 메시지까지 작동하는지 확인해 봐요.', durationMs: 2600 },
-      { text: '최종본에서는 메시지를 세 개로 줄여도 됩니다.', durationMs: 2750 }
+  "blade": {
+    "sms": [
+      {
+        "id": "duty-ack",
+        "from": "DAN",
+        "receivedAt": "어제 8:54 PM",
+        "text": "확인했어요."
+      }
+    ],
+    "voicemail": [
+      {
+        "number": 1,
+        "label": "MESSAGE 01",
+        "pending": true
+      },
+      {
+        "id": "vm-2",
+        "number": 2,
+        "label": "MESSAGE 02",
+        "sender": "댄",
+        "receivedAt": "오늘 10:14 AM",
+        "timeout": true,
+        "captions": [
+          {
+            "text": "제이슨, 펜싱이 그냥 칼 휘두르는 운동이라고 생각한다면",
+            "durationMs": 4600
+          },
+          {
+            "text": "그건 완전히 잘못 알고 있는 거예요.",
+            "durationMs": 3200
+          },
+          {
+            "text": "우선 펜싱에는 세 가지 종목이 있고, 각각 사용하는 검도 다르거든요.",
+            "durationMs": 5500
+          },
+          {
+            "text": "그리고 거리 감각이 얼마나 중요한지 알기나 해요? 특히 에페는—",
+            "durationMs": 5000
+          }
+        ]
+      },
+      {
+        "id": "vm-3",
+        "number": 3,
+        "label": "MESSAGE 03",
+        "sender": "댄",
+        "receivedAt": "오늘 10:16 AM",
+        "timeout": true,
+        "captions": [
+          {
+            "text": "봐요, 제이슨. 에페는 상대의 전신이 유효면이라서",
+            "durationMs": 4100
+          },
+          {
+            "text": "거리와 타이밍을 판단하는 게 얼마나 중요한데요.",
+            "durationMs": 4300
+          },
+          {
+            "text": "그리고 당신이 그때 말한 건 엄밀히 따지면 펜싱 기술도 아니고—",
+            "durationMs": 5500
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "label": "MESSAGE 04",
+        "pending": true
+      }
     ]
   }
-];
-window.SMS_DATA = [
-  {id:'sms-01',label:'MESSAGE 01',from:'UNKNOWN',text:'문자메시지 내용은 아직 준비 중입니다.'},
-  {id:'sms-02',label:'MESSAGE 02',from:'UNKNOWN',text:'이 영역에는 확정된 원고만 넣습니다.'}
-];
+};

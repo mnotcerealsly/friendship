@@ -1,175 +1,50 @@
 (()=>{
-  'use strict';
-  const messages = window.VOICEMAIL_DATA || [];
-  const scene = document.querySelector('.phone-scene');
-  const phone = document.getElementById('phone');
-  const lcdMain = document.getElementById('lcdMain');
-  const screenTitle = document.getElementById('screenTitle');
-  const screenCount = document.getElementById('screenCount');
-  const lcdLeftKey = document.getElementById('lcdLeftKey');
-  const lcdRightKey = document.getElementById('lcdRightKey');
-  const captionText = document.getElementById('captionText');
-  const captionStatus = document.getElementById('captionStatus');
-  const captionProgress = document.getElementById('captionProgress');
-  const interactionNote = document.getElementById('interactionNote');
-  const closeButton = document.getElementById('closePhone');
-  const outerCount = document.getElementById('outerCount');
-  const picker = [...document.querySelectorAll('[data-device]')].filter(e=>e.classList.contains('device-option'));
-  let isOpen = false;
-  let device = 'razr';
-  let mode = 'closed';
-  let selectedIndex = 0;
-  let playbackId = 0;
-  let timers = new Set();
-
-  function schedule(fn, delay){
-    const id = window.setTimeout(()=>{timers.delete(id);fn();},delay);
-    timers.add(id);return id;
+'use strict';
+const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),owner=document.getElementById('phoneOwner'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
+const phones={razr:{name:'DAN CARVER / RAZR V3',brand:'MOTOROLA',img:'phone-razr.webp',alt:'2007년형 은색 RAZR 스타일의 열린 폴더폰',intro:'댄의 휴대전화에 확인하지 않은 메시지가 있다.'},blade:{name:'JASON BETTIS / BLADE',brand:'SAMSUNG',img:'phone-blade.webp',alt:'2007년형 검정색 Blade 스타일의 열린 폴더폰',intro:'제이슨의 휴대전화에 확인하지 않은 메시지가 있다.'}};
+const demoSms=[{label:'MESSAGE 01',from:'UNKNOWN',text:'문자메시지 내용은 아직 준비 중입니다.'},{label:'MESSAGE 02',from:'UNKNOWN',text:'이 영역에는 확정된 원고만 넣습니다.'}];
+const vms=Array.isArray(window.VOICEMAIL_DATA)?window.VOICEMAIL_DATA:[];
+const smss=Array.isArray(window.SMS_DATA)?window.SMS_DATA:demoSms;
+let device=Math.random()<.5?'razr':'blade',mode='home',sel=0,locked=true,token=0,timer=null,captionIndex=0,activeMsg=null;
+const dots=[...document.querySelectorAll('.device-dot')];
+const clear=()=>{token++;if(timer!==null){clearTimeout(timer);timer=null;}activeMsg=null;captionIndex=0;};
+const safe=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML};
+const entries=()=>mode==='menu'?[{label:'TXT MESSAGES',type:'sms'},{label:'VOICE MAIL',type:'voicemail'}]:mode==='sms'?smss:mode==='voicemail'?vms:[];
+function render(){
+  screenContent.innerHTML='';
+  if(mode==='home'){
+    screenHeader.textContent=phones[device].brand;
+    screenContent.innerHTML=`<div class="home-clock">12:08</div><div class="home-alerts"><span>✉ TXT MESSAGES</span><span>◉ ${vms.length.toString().padStart(2,'0')} VOICEMAILS</span></div>`;
+    leftLabel.textContent='BACK';rightLabel.textContent='MENU';return;
   }
-  function cancelPlayback(){
-    playbackId += 1;
-    timers.forEach(id=>window.clearTimeout(id));
-    timers.clear();
-    captionText.textContent='';
-    captionText.classList.remove('appearing');
-    captionProgress.style.transition='none';
-    captionProgress.style.width='0%';
-    scene.classList.remove('playing');
+  if(mode==='menu'||mode==='sms'||mode==='voicemail'){
+    screenHeader.textContent=mode==='menu'?'MESSAGES':mode==='sms'?'TXT INBOX':'VOICE MAIL';
+    entries().forEach((item,index)=>{const div=document.createElement('div');div.className='menu-item'+(index===sel?' active':'');div.textContent=item.label||`MESSAGE ${String(index+1).padStart(2,'0')}`;screenContent.append(div)});
+    leftLabel.textContent='BACK';rightLabel.textContent='OPEN';return;
   }
-  function renderInbox(){
-    if(!isOpen)return;
-    mode='inbox';
-    screenTitle.textContent='VOICE MAIL';
-    screenCount.textContent=`${String(messages.length).padStart(2,'0')} NEW`;
-    lcdLeftKey.textContent='BACK';
-    lcdRightKey.textContent='SELECT';
-    const list=document.createElement('div');
-    list.className='message-list';
-    messages.forEach((m,i)=>{
-      const row=document.createElement('div');
-      row.className='message-line'+(i===selectedIndex?' active':'');
-      row.innerHTML=`<span class="message-arrow">${i===selectedIndex?'▸':'·'}</span><span class="message-name"></span><span class="message-icon">✉</span>`;
-      row.querySelector('.message-name').textContent=m.label;
-      list.appendChild(row);
-    });
-    lcdMain.replaceChildren(list);
-    captionStatus.textContent='VOICEMAIL / STANDBY';
-    interactionNote.textContent='▲ ▼ 로 이동 · OK 로 선택';
+  if(mode==='sms-read'){
+    const item=smss[sel];screenHeader.textContent='TXT MESSAGE';
+    screenContent.innerHTML=`<div class="sms-body"><span class="sms-meta">FROM: ${safe(item.from||'UNKNOWN')}</span>${safe(item.text||'내용 준비 중')}</div>`;
+    leftLabel.textContent='BACK';rightLabel.textContent='READ';return;
   }
-  function renderPlaying(message,index){
-    screenTitle.textContent='VOICE MAIL';
-    screenCount.textContent=`${String(index+1).padStart(2,'0')} / ${String(messages.length).padStart(2,'0')}`;
-    lcdLeftKey.textContent='BACK';
-    lcdRightKey.textContent='PLAY';
-    const wrap=document.createElement('div');
-    wrap.className='playing-screen';
-    const lines=[['now-playing','▶ PLAYING'],['playing-number',message.label]];
-    for(const [className,value] of lines){const el=document.createElement('div');el.className=className;el.textContent=value;wrap.append(el)}
-    lcdMain.replaceChildren(wrap);
+  if(mode==='playing'){
+    screenHeader.textContent='PLAYING / VOICE MAIL';
+    screenContent.innerHTML='<div class="caption-status">NO AUDIO · TEXT ONLY</div><div class="caption-text" id="cue"></div><div class="caption-progress"><span id="progress"></span></div>';
+    leftLabel.textContent='BACK';rightLabel.textContent='REPLAY';return;
   }
-  function openFlip(){
-    if(isOpen)return;
-    cancelPlayback();
-    isOpen=true;mode='inbox';selectedIndex=0;
-    phone.classList.remove('closed');phone.classList.add('open');
-    document.getElementById('openPhone').disabled=true;
-    closeButton.disabled=false;
-    renderInbox();
-  }
-  function closeFlip(){
-    if(!isOpen)return;
-    cancelPlayback();
-    isOpen=false;mode='closed';selectedIndex=0;
-    phone.classList.remove('open');phone.classList.add('closed');
-    document.getElementById('openPhone').disabled=false;
-    closeButton.disabled=true;
-    captionStatus.textContent='VOICEMAIL / STANDBY';
-    interactionNote.textContent='폴더폰을 누르면 열린다.';
-  }
-  function changeDevice(next){
-    if(next!=='razr' && next!=='blade')return;
-    closeFlip();
-    device=next;
-    phone.dataset.device=device;
-    phone.classList.toggle('razr',next==='razr');
-    phone.classList.toggle('blade',next==='blade');
-    const name=next==='razr'?'Motorola RAZR V3':'Samsung SPH-A900 Blade';
-    phone.setAttribute('aria-label',`${name} 폴더폰 모형`);
-    document.getElementById('phoneBrand').textContent=next==='razr'?'MOTOROLA':'SAMSUNG';
-    document.getElementById('screenMark').textContent=next==='razr'?'MOTOROLA':'SAMSUNG';
-    document.getElementById('closedBrand').textContent=next==='razr'?'MOTOROLA':'SAMSUNG';
-    picker.forEach(x=>{const on=x.dataset.device===next;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
-  }
-  function move(delta){
-    if(!isOpen||mode!=='inbox'||!messages.length)return;
-    selectedIndex=(selectedIndex+delta+messages.length)%messages.length;
-    renderInbox();
-  }
-  function playSelected(){
-    if(!isOpen||!messages.length)return;
-    if(mode==='playing')return;
-    const item=messages[selectedIndex];
-    cancelPlayback();
-    const currentId=playbackId;
-    mode='playing';
-    scene.classList.add('playing');
-    captionStatus.textContent=`PLAYBACK / ${item.label}`;
-    interactionNote.textContent='BACK 으로 재생 취소';
-    renderPlaying(item,selectedIndex);
-    let index=0;
-    const nextCue=()=>{
-      if(playbackId!==currentId||!isOpen||mode!=='playing')return;
-      if(index >= item.captions.length){
-        captionText.textContent='';captionStatus.textContent='PLAYBACK / END';
-        schedule(()=>{if(playbackId!==currentId)return;cancelPlayback();renderInbox();},750);
-        return;
-      }
-      const cue=item.captions[index++];
-      captionText.classList.remove('appearing');
-      captionText.textContent=cue.text;
-      void captionText.offsetWidth;
-      captionText.classList.add('appearing');
-      captionProgress.style.transition='none';
-      captionProgress.style.width='0%';
-      void captionProgress.offsetWidth;
-      captionProgress.style.transition=`width ${Math.max(300,cue.durationMs)}ms linear`;
-      captionProgress.style.width='100%';
-      schedule(()=>{
-        if(playbackId!==currentId)return;
-        captionText.classList.remove('appearing');captionText.textContent='';
-        captionProgress.style.transition='none';captionProgress.style.width='0%';
-        schedule(nextCue,260);
-      },Math.max(500,cue.durationMs));
-    };
-    nextCue();
-  }
-  function back(){
-    if(!isOpen)return;
-    if(mode==='playing'){cancelPlayback();renderInbox();}
-    else closeFlip();
-  }
-  function action(a){
-    if(a==='up')move(-1);
-    else if(a==='down')move(1);
-    else if(a==='select')playSelected();
-    else if(a==='back')back();
-  }
-  document.getElementById('openPhone').addEventListener('click',openFlip);
-  closeButton.addEventListener('click',closeFlip);
-  phone.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.action)));
-  picker.forEach(b=>b.addEventListener('click',()=>changeDevice(b.dataset.device)));
-  document.addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input, textarea, select'))return;
-    if(['ArrowUp','ArrowDown','Enter','Escape','Backspace'].includes(e.key)){
-      if(isOpen||e.key==='Enter'){e.preventDefault();}
-    }
-    if(!isOpen){if(e.key==='Enter' && document.activeElement===document.body)openFlip();return;}
-    if(e.key==='ArrowUp')move(-1);
-    if(e.key==='ArrowDown')move(1);
-    if(e.key==='Enter')playSelected();
-    if(e.key==='Escape'||e.key==='Backspace')back();
-  });
-  outerCount.textContent=`${String(messages.length).padStart(2,'0')} VOICE MAILS`;
-  screenCount.textContent=`${String(messages.length).padStart(2,'0')} NEW`;
-  renderInbox();
+}
+function showIntro(){locked=true;app.classList.add('is-locked');intro.hidden=false;intro.classList.remove('is-hiding');introText.textContent=phones[device].intro;const id=token;timer=setTimeout(()=>{if(id!==token)return;intro.classList.add('is-hiding');timer=setTimeout(()=>{if(id!==token)return;intro.hidden=true;locked=false;app.classList.remove('is-locked');timer=null;render()},450)},1850)}
+function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;photo.src=phones[next].img;document.getElementById('phonePhotoBottom').src=phones[next].img;photo.alt=phones[next].alt;owner.textContent=phones[next].name;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
+function move(n){if(locked)return;const list=entries();if(!list.length)return;sel=(sel+n+list.length)%list.length;render()}
+function select(){if(locked)return;if(mode==='home'){mode='menu';sel=0;render();return}if(mode==='menu'){mode=entries()[sel].type;sel=0;render();return}if(mode==='sms'){mode='sms-read';render();return}if(mode==='voicemail'){activeMsg=vms[sel];captionIndex=0;mode='playing';render();playCue();return}if(mode==='playing'){captionIndex=0;clear();activeMsg=vms[sel];mode='playing';render();playCue()}}
+function back(){if(locked)return;clear();if(mode==='playing'){mode='voicemail'}else if(mode==='sms-read'){mode='sms'}else if(mode==='sms'||mode==='voicemail'){mode='menu';sel=0}else if(mode==='menu'){mode='home';sel=0}render()}
+function playCue(){if(mode!=='playing'||!activeMsg)return;const id=token,arr=activeMsg.captions||[];const cue=arr[captionIndex];const text=screenContent.querySelector('#cue'),progress=screenContent.querySelector('#progress');if(!text||!progress)return;
+  if(!cue){text.textContent='MESSAGE END';screenContent.querySelector('.caption-status').textContent='END OF VOICEMAIL';return}
+  text.textContent=cue.text||'';text.classList.remove('fade-in');void text.offsetWidth;text.classList.add('fade-in');progress.style.transition='none';progress.style.width='0%';void progress.offsetWidth;let duration=Math.max(500,Number(cue.durationMs)||2200);progress.style.transition=`width ${duration}ms linear`;progress.style.width='100%';captionIndex++;
+  timer=setTimeout(()=>{if(id===token){timer=null;playCue()}},duration+170);
+}
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{const act=button.dataset.action;if(act==='up')move(-1);if(act==='down')move(1);if(act==='back')back();if(act==='select')select()}));
+dots.forEach(dot=>dot.addEventListener('click',()=>{if(!locked&&dot.dataset.device!==device)switchPhone(dot.dataset.device)}));
+window.addEventListener('keydown',e=>{if(locked||e.altKey||e.metaKey||e.ctrlKey)return;const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'back',ArrowRight:'select',Enter:'select',Escape:'back',Backspace:'back'};const act=map[e.key];if(!act)return;e.preventDefault();if(act==='up')move(-1);if(act==='down')move(1);if(act==='back')back();if(act==='select')select()});
+switchPhone(device,true);
 })();

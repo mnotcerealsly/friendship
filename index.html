@@ -1,120 +1,46 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0d10">
-  <title>MEANS MOTIVE OMISSION — 2007 / Voicemail Study</title>
-  <meta name="description" content="2007년 피츠버그 프렌드십을 배경으로 한 폴더폰 인터랙티브 소개페이지 시안">
+  <meta name="theme-color" content="#161d29">
+  <meta name="description" content="2007년 피츠버그 프렌드십, 두 대의 폴더폰에 남겨진 메시지.">
+  <title>MEANS MOTIVE OMISSION — 2007</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="messages.js" defer></script>
-  <script src="app.js" defer></script>
+  
+  
 </head>
 <body>
-<div class="page-noise" aria-hidden="true"></div>
-<main class="layout">
-  <header class="site-heading">
-    <div class="eyebrow"><span class="live-dot"></span> PITTSBURGH, PA <span class="sep">/</span> 2007 <span class="sep">/</span> FRIENDSHIP</div>
-    <h1>MEANS<br>MOTIVE<br><em>OMISSION</em></h1>
-    <div class="heading-rule"></div>
-    <p class="dek">누군가의 부재중 전화.<br>녹음이 끝난 뒤에 남는 것들.</p>
-    <p class="mode-label">INTERACTIVE INTRODUCTION <span>—</span> PROTOTYPE 02</p>
-  </header>
-
-  <section class="display-area" aria-labelledby="device-title">
-    <div class="device-header">
-      <div>
-        <div class="small-label">SELECT DEVICE / VISUAL STUDY</div>
-        <h2 id="device-title">어느 폴더폰을 열어볼까?</h2>
-      </div>
-      <span class="year-chip">2007</span>
+<main class="app" id="app" data-device="razr">
+  <nav class="device-switch" aria-label="휴대전화 변경">
+    <button class="device-dot" data-device="razr" aria-label="댄의 Motorola RAZR V3 보기" title="댄의 RAZR V3" type="button"></button>
+    <button class="device-dot" data-device="blade" aria-label="제이슨의 Samsung Blade 보기" title="제이슨의 Blade" type="button"></button>
+  </nav>
+  <div class="phone-owner" id="phoneOwner" aria-live="polite">DAN CARVER / RAZR V3</div>
+  <div class="phone-frame" id="phoneFrame">
+    <img class="phone-photo" id="phonePhoto" src="phone-razr.webp" alt="2007년형 은색 폴더폰, 내부 LCD와 방향키 및 숫자 1·2·3이 보이는 모습" draggable="false">
+    <img class="phone-photo phone-photo-bottom" id="phonePhotoBottom" src="phone-razr.webp" alt="" aria-hidden="true" draggable="false">
+    <section class="phone-lcd" id="phoneLcd" aria-label="컬러 휴대전화 액정, 물리 버튼으로만 조작 가능">
+      <div class="status-bar"><span aria-hidden="true">▂▄▆</span><span id="lcdTime">12:08</span><span aria-hidden="true">◖ ▰</span></div>
+      <div class="screen-header" id="screenHeader">MOTOROLA</div>
+      <div class="screen-content" id="screenContent" aria-live="polite"></div>
+      <div class="softkey-labels"><span id="leftLabel">BACK</span><span id="rightLabel">MENU</span></div>
+    </section>
+    <div class="key-hitbox" aria-label="방향키와 확인 버튼">
+      <button class="key-up" data-action="up" type="button" aria-label="위로 이동"></button>
+      <button class="key-down" data-action="down" type="button" aria-label="아래로 이동"></button>
+      <button class="key-left" data-action="back" type="button" aria-label="뒤로 가기"></button>
+      <button class="key-right" data-action="select" type="button" aria-label="항목 열기 또는 음성메시지 재생"></button>
+      <button class="key-ok" data-action="select" type="button" aria-label="OK 선택"></button>
+      <button class="key-soft-left" data-action="back" type="button" aria-label="왼쪽 소프트키: 뒤로 가기"></button>
+      <button class="key-soft-right" data-action="select" type="button" aria-label="오른쪽 소프트키: 메뉴 열기 또는 재생"></button>
     </div>
-
-    <div class="device-picker" role="group" aria-label="시연할 휴대전화 기종 선택">
-      <button class="device-option active" type="button" data-device="razr" aria-pressed="true">
-        <span class="device-option-number">01</span>
-        <span class="option-main">MOTOROLA <b>RAZR V3</b><small>댄의 개인폰 · 외형 시안</small></span>
-      </button>
-      <button class="device-option" type="button" data-device="blade" aria-pressed="false">
-        <span class="device-option-number">02</span>
-        <span class="option-main">SAMSUNG <b>SPH-A900</b><small>제이슨의 개인폰 · 외형 시안</small></span>
-      </button>
-    </div>
-
-    <div class="phone-scene">
-
-      <div class="phone-stage" id="phoneStage">
-        <div class="phone razr closed" id="phone" data-device="razr" aria-label="Motorola RAZR V3 폴더폰 모형">
-          <div class="open-lid" aria-hidden="false">
-            <div class="speaker-grill"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="phone-maker" id="phoneBrand">MOTOROLA</div>
-            <div class="screen-bezel">
-              <div class="lcd" id="lcd" aria-label="휴대전화 화면. 물리 버튼으로만 조작할 수 있습니다.">
-                <div class="lcd-status"><span class="signal">▮▮▮</span><span>12:08</span><span class="battery"><span></span></span></div>
-                <div class="lcd-title"><span id="screenTitle">VOICE MAIL</span><span id="screenCount">04 NEW</span></div>
-                <div class="lcd-main" id="lcdMain"></div>
-                <div class="lcd-captions" id="captionPanel" aria-label="휴대전화 화면 속 음성메시지 자막">
-                  <div class="lcd-caption-status"><span class="lcd-playing-led" aria-hidden="true"></span><span id="captionStatus">VOICEMAIL / STANDBY</span></div>
-                  <div class="caption-text" id="captionText" role="status" aria-live="polite" aria-atomic="true"></div>
-                  <div class="caption-tracker" aria-hidden="true"><div id="captionProgress"></div></div>
-                </div>
-                <div class="lcd-softkeys"><span id="lcdLeftKey">BACK</span><span id="lcdRightKey">SELECT</span></div>
-              </div>
-            </div>
-            <div class="screen-mark" id="screenMark">MOTOROLA</div>
-            <div class="lid-glint" aria-hidden="true"></div>
-          </div>
-
-          <div class="hinge" aria-hidden="true"><span></span></div>
-
-          <div class="phone-base">
-            <div class="control-deck">
-              <div class="softkey-row">
-                <button type="button" class="softkey side-key" data-action="back" aria-label="뒤로 가기"><span class="softkey-label">BACK</span><span class="softkey-curve">↶</span></button>
-                <button type="button" class="softkey side-key" data-action="select" aria-label="현재 메시지 선택"><span class="softkey-label">SELECT</span><span class="softkey-curve">···</span></button>
-              </div>
-              <div class="navigation-row">
-                <span class="call-glyph" aria-hidden="true">☎</span>
-                <div class="nav-disc" aria-label="방향키와 OK 버튼">
-                  <button type="button" class="nav-button nav-up" data-action="up" aria-label="위 항목으로 이동"><span>▲</span></button>
-                  <button type="button" class="nav-button nav-down" data-action="down" aria-label="아래 항목으로 이동"><span>▼</span></button>
-                  <button type="button" class="nav-button nav-left" data-action="back" aria-label="이전 화면"><span>◀</span></button>
-                  <button type="button" class="nav-button nav-right" data-action="select" aria-label="현재 항목 선택"><span>▶</span></button>
-                  <button type="button" class="nav-ok" data-action="select" aria-label="OK, 선택"><b>OK</b></button>
-                </div>
-                <span class="end-glyph" aria-hidden="true">●</span>
-              </div>
-              <div class="number-pad" aria-hidden="true">
-                <span>1<small>◦</small></span><span>2<small>ABC</small></span><span>3<small>DEF</small></span>
-                <span>4<small>GHI</small></span><span>5<small>JKL</small></span><span>6<small>MNO</small></span>
-                <span>7<small>PQRS</small></span><span>8<small>TUV</small></span><span>9<small>WXYZ</small></span>
-                <span>✱<small></small></span><span>0<small>+</small></span><span>#<small></small></span>
-              </div>
-              <div class="base-speaker" aria-hidden="true">▰ ▰ ▰ ▰ ▰ ▰</div>
-            </div>
-          </div>
-
-          <button class="closed-face" id="openPhone" type="button" aria-label="닫힌 폴더폰 열기">
-            <span class="closed-speaker"></span>
-            <span class="closed-camera"></span>
-            <span class="closed-external"><span class="external-top">◖ ◖ ◖ <b>▰</b></span><strong>12:08</strong><small id="outerCount">04 VOICE MAILS</small></span>
-            <span class="closed-brand" id="closedBrand">MOTOROLA</span>
-            <span class="closed-bottom-detail"></span>
-            <span class="open-hint">TAP TO OPEN <span>↗</span></span>
-          </button>
-        </div>
-      </div>
-      <div class="phone-controls-under">
-        <span id="interactionNote">폴더폰을 누르면 열린다.</span>
-        <button type="button" id="closePhone" class="close-phone" disabled>플립 닫기 <span>×</span></button>
-      </div>
-    </div>
-
-    <div class="instructions"><span class="instruction-n">HOW TO USE</span><p><b>01</b> 폰을 눌러 연다 <span>·</span> <b>02</b> ▲ ▼로 이동한다 <span>·</span> <b>03</b> OK를 눌러 재생한다</p><p class="secondary-tip">액정 터치는 작동하지 않는다. PC에서는 ↑ ↓ / Enter / Esc도 가능.</p></div>
-    <div class="prototype-caveat"><span>NOTE</span> 자막은 휴대전화 LCD 안에 표시된다. 메시지 4개와 자막은 기능 확인을 위한 임시 데이터다. 발신자·수신자·내용·기종 최종 선택은 미확정.</div>
-  </section>
-
-  <footer class="site-footer"><span>MEANS MOTIVE OMISSION</span><span>AN INTERACTIVE PROLOGUE STUDY</span><span>2007 / PITTSBURGH</span></footer>
+  </div>
+  <div class="scene-caption" id="sceneCaption" role="status" aria-live="polite" aria-atomic="true">
+    <div class="scene-time">PITTSBURGH, PA <span>·</span> 2007</div>
+    <p id="sceneText"></p>
+  </div>
+  <p class="key-hint" id="keyHint">▲▼ 이동 <span>/</span> ◀ 뒤로 <span>/</span> ▶ 재생·열기</p>
 </main>
-</body>
+<script src="messages.js" defer></script><script src="app.js" defer></script></body>
 </html>

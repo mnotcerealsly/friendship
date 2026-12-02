@@ -5,19 +5,19 @@ window.PHONE_MESSAGES = {
       {
         "id": "bath-3",
         "from": "JASON",
-        "receivedAt": "2007.02.15 9:46 PM",
+        "receivedAt": "2007.02.12 9:46 PM",
         "text": "댄. 욕조에서 익사했으면 알아서 기어나와. 난 안 건져."
       },
       {
         "id": "bath-2",
         "from": "JASON",
-        "receivedAt": "2007.02.15 9:28 PM",
+        "receivedAt": "2007.02.12 9:28 PM",
         "text": "야. 아직도 목욕 중이냐? 그 빌어먹을 물 좀 잠가. 나도 씻어야겠어."
       },
       {
         "id": "bath-1",
         "from": "JASON",
-        "receivedAt": "2007.02.15 9:12 PM",
+        "receivedAt": "2007.02.12 9:12 PM",
         "text": "댄, 대체 언제까지 씻을 거야? 아래층은 온수가 안 나오거든."
       },
       {
@@ -177,7 +177,7 @@ window.PHONE_MESSAGES = {
         "number": 4,
         "label": "MESSAGE 04",
         "sender": "댄",
-        "receivedAt": "2007.02.16 8:17 AM",
+        "receivedAt": "2007.02.13 8:17 AM",
         "timeout": false,
         "captions": [
           {

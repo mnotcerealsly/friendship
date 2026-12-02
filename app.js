@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
-const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),photoBottom=document.getElementById('phonePhotoBottom'),owner=document.getElementById('phoneOwner'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
-const phones={razr:{name:'DAN CARVER / RAZR V3',brand:'MOTOROLA',img:'phone-dan.png',legacy:'phone-razr.webp',alt:'2007년형 은색 RAZR 스타일의 열린 폴더폰',intro:'댄의 휴대전화에 확인하지 않은 메시지가 있다.'},blade:{name:'JASON BETTIS / BLADE',brand:'SAMSUNG',img:'phone-jason.png',legacy:'phone-blade.webp',alt:'2007년형 검정색 Blade 스타일의 열린 폴더폰',intro:'제이슨의 휴대전화에 확인하지 않은 메시지가 있다.'}};
+const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),photoBottom=document.getElementById('phonePhotoBottom'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
+const phones={razr:{img:'phone-dan.png',legacy:'phone-razr.webp',alt:'2007년형 은색 폴더폰',intro:"ON DAN'S PHONE..."},blade:{img:'phone-jason.png',legacy:'phone-blade.webp',alt:'2007년형 검정색 폴더폰',intro:"ON JASON'S PHONE..."}};
 const demoSms=[{label:'MESSAGE 01',from:'UNKNOWN',text:'문자메시지 내용은 아직 준비 중입니다.'},{label:'MESSAGE 02',from:'UNKNOWN',text:'이 영역에는 확정된 원고만 넣습니다.'}];
 const vms=Array.isArray(window.VOICEMAIL_DATA)?window.VOICEMAIL_DATA:[];
 const smss=Array.isArray(window.SMS_DATA)?window.SMS_DATA:demoSms;
@@ -12,9 +12,10 @@ const safe=s=>{const d=document.createElement('div');d.textContent=String(s??'')
 const entries=()=>mode==='menu'?[{label:'TXT MESSAGES',type:'sms'},{label:'VOICE MAIL',type:'voicemail'}]:mode==='sms'?smss:mode==='voicemail'?vms:[];
 function render(){
   screenContent.innerHTML='';
+  screenHeader.hidden=mode==='home';
   if(mode==='home'){
-    screenHeader.textContent=phones[device].brand;
-    screenContent.innerHTML=`<div class="home-clock">12:08</div><div class="home-alerts"><span>✉ TXT MESSAGES</span><span>◉ ${vms.length.toString().padStart(2,'0')} VOICEMAILS</span></div>`;
+    screenHeader.textContent='';
+    screenContent.innerHTML=`<div class="home-clock">12:08</div><div class="home-alerts"><span><svg class="home-alert-icon" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx=".5"/><path d="m1.5 2 6.5 5 6.5-5"/></svg> TXT MESSAGES</span><span><svg class="home-alert-icon" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="4.5" cy="5.5" r="3.5"/><circle cx="13.5" cy="5.5" r="3.5"/><path d="M4.5 9h9"/><circle cx="4.5" cy="5.5" r=".8" fill="currentColor"/><circle cx="13.5" cy="5.5" r=".8" fill="currentColor"/></svg> ${vms.length.toString().padStart(2,'0')} VOICEMAILS</span></div>`;
     leftLabel.textContent='BACK';rightLabel.textContent='MENU';return;
   }
   if(mode==='menu'||mode==='sms'||mode==='voicemail'){
@@ -42,7 +43,7 @@ function loadPhoto(next){
   photoBottom.src=p.legacy;
   photo.src=p.img;
 }
-function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;loadPhoto(next);photo.alt=phones[next].alt;owner.textContent=phones[next].name;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
+function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;loadPhoto(next);photo.alt=phones[next].alt;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
 function move(n){if(locked)return;const list=entries();if(!list.length)return;sel=(sel+n+list.length)%list.length;render()}
 function select(){if(locked)return;if(mode==='home'){mode='menu';sel=0;render();return}if(mode==='menu'){mode=entries()[sel].type;sel=0;render();return}if(mode==='sms'){mode='sms-read';render();return}if(mode==='voicemail'){activeMsg=vms[sel];captionIndex=0;mode='playing';render();playCue();return}if(mode==='playing'){captionIndex=0;clear();activeMsg=vms[sel];mode='playing';render();playCue()}}
 function back(){if(locked)return;clear();if(mode==='playing'){mode='voicemail'}else if(mode==='sms-read'){mode='sms'}else if(mode==='sms'||mode==='voicemail'){mode='menu';sel=0}else if(mode==='menu'){mode='home';sel=0}render()}

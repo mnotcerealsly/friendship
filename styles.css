@@ -107,13 +107,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
    Both images use identical pixels, no artificial hinge cuts or image compression. */
 html,body{overflow-x:hidden;overflow-y:auto}
 .app.aligned-assets{
-  --phone-w:min(115vw,540px);
+  --phone-w:min(86.25vw,405px);
   min-height:100dvh;
   height:auto;
   overflow:visible;
   padding-bottom:24px;
 }
-.app.aligned-assets .phone-frame{margin-top:-38px}
+.app.aligned-assets .phone-frame{margin-top:-28.5px}
 .app.aligned-assets .phone-photo:not(.phone-photo-bottom){clip-path:none}
 .app.aligned-assets .phone-photo-bottom{display:none}
 .app.aligned-assets .phone-lcd,
@@ -154,6 +154,32 @@ html,body{overflow-x:hidden;overflow-y:auto}
   left:43.5%;top:85%;width:13%;height:4.55%;
 }
 @media(max-width:420px){
-  .app.aligned-assets{--phone-w:115vw}
-  .app.aligned-assets .phone-frame{margin-top:-31px}
+  .app.aligned-assets{--phone-w:86.25vw}
+  .app.aligned-assets .phone-frame{margin-top:-23.25px}
 }
+
+
+/* Compact phone layout and a grounded control strip below both devices. */
+.app.aligned-assets .phone-frame{container-type:inline-size}
+.app.aligned-assets .status-bar,
+.app.aligned-assets .softkey-labels{font-size:clamp(7px,2.35cqw,11px);min-height:0;padding-inline:1.4cqw}
+.app.aligned-assets .screen-header{font-size:clamp(8px,2.6cqw,12px);min-height:0}
+.app.aligned-assets .screen-content{font-size:clamp(9px,3.1cqw,14px);padding:1cqw;gap:1px}
+.app.aligned-assets .screen-content .home-clock{font-size:clamp(18px,7.2cqw,35px)}
+.app.aligned-assets .caption-text{font-size:clamp(10px,3.7cqw,17px)}
+.app.aligned-assets .menu-item{padding:1.1cqw;min-height:0}
+.app.aligned-assets .menu-list{gap:2px}
+.app.aligned-assets .key-hint{
+  display:block;
+  width:var(--phone-w);
+  margin:0 auto;
+  padding:10px 6px;
+  background:linear-gradient(#253342,#182330);
+  border:1px solid #3c4e60;
+  border-top-color:#596b7e;
+  color:#bdcbd9;
+  box-shadow:0 3px 10px #080d1760;
+  font-size:10px;
+  line-height:1.5;
+}
+.app.aligned-assets .key-hint span{margin:0 5px}

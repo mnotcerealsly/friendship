@@ -279,6 +279,9 @@ html,body{overflow-x:hidden;overflow-y:auto}
 .screen-content[data-mode="sms"] .menu-item,.screen-content[data-mode="voicemail"] .menu-item{flex-shrink:0;font-size:.88em}
 .screen-content[data-mode="sms-read"] .sms-body{min-height:0;overflow-y:auto}
 .caption-text.system-cue{font-size:.92em;font-weight:normal;line-height:1.45;color:#34536c}
-.screen-content[data-mode="playing"] .caption-text{min-height:0;overflow-wrap:anywhere;font-size:clamp(10px,3.5cqw,15px);line-height:1.45}
+.screen-content[data-mode="playing"] .caption-text,.screen-content[data-mode="sms-read"] .sms-body{min-height:0;overflow-wrap:anywhere;font-size:clamp(10px,3.5cqw,15px);line-height:1.45;font-weight:bold}
 .screen-content[data-mode="playing"] .caption-text.system-cue{font-size:.91em}
 .caption-status,.caption-progress{flex-shrink:0}
+
+/* Match SMS body to voicemail dialogue while keeping sender and date secondary. */
+.screen-content[data-mode="sms-read"] .sms-meta{font-weight:normal;font-size:.78em}

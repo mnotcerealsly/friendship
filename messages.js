@@ -3,6 +3,24 @@ window.PHONE_MESSAGES = {
   "razr": {
     "sms": [
       {
+        "id": "bath-3",
+        "from": "JASON",
+        "receivedAt": "2007.02.15 9:46 PM",
+        "text": "댄. 욕조에서 익사했으면 알아서 기어나와. 난 안 건져."
+      },
+      {
+        "id": "bath-2",
+        "from": "JASON",
+        "receivedAt": "2007.02.15 9:28 PM",
+        "text": "야. 아직도 목욕 중이냐? 그 빌어먹을 물 좀 잠가. 나도 씻어야겠어."
+      },
+      {
+        "id": "bath-1",
+        "from": "JASON",
+        "receivedAt": "2007.02.15 9:12 PM",
+        "text": "댄, 대체 언제까지 씻을 거야? 아래층은 온수가 안 나오거든."
+      },
+      {
         "id": "zorro-reply",
         "from": "JASON",
         "receivedAt": "2007.02.15 10:17 AM",
@@ -114,9 +132,62 @@ window.PHONE_MESSAGES = {
         ]
       },
       {
+        "id": "vm-4",
         "number": 4,
         "label": "MESSAGE 04",
-        "pending": true
+        "sender": "댄",
+        "receivedAt": "2007.02.16 8:17 AM",
+        "timeout": false,
+        "captions": [
+          {
+            "text": "아, 제이슨. 이제야 문자 봤어요.",
+            "durationMs": 3000
+          },
+          {
+            "text": "목욕하고 있었거든요. 당연히 전화기는 다른 방에 있었고요.",
+            "durationMs": 4800
+          },
+          {
+            "text": "근데 말이죠, 이 건물 배관이 형편없다는 이유로",
+            "durationMs": 4200
+          },
+          {
+            "text": "제가 목욕을 일찍 끝내야 한다는 건 좀 이상하지 않아요?",
+            "durationMs": 4600
+          },
+          {
+            "text": "한 사람이 정상적으로 목욕하는 동안",
+            "durationMs": 3200
+          },
+          {
+            "text": "다른 사람은 온수도 못 쓴다면 그건 설비 문제잖아요.",
+            "durationMs": 4300
+          },
+          {
+            "text": "제 잘못이 아니라.",
+            "durationMs": 2000
+          },
+          {
+            "text": "그리고 참고로 전 익사하지 않았어요.",
+            "durationMs": 3300
+          },
+          {
+            "text": "목욕 끝나고 샤워까지 했거든요.",
+            "durationMs": 3000
+          },
+          {
+            "text": "아주 개운하네요, 정말.",
+            "durationMs": 2300
+          },
+          {
+            "text": "아무튼 샤워는 잘하셨길 바라요.",
+            "durationMs": 3000
+          },
+          {
+            "text": "좋은 하루 보내세요, 제이슨.",
+            "durationMs": 2800
+          }
+        ]
       }
     ]
   }

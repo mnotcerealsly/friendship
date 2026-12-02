@@ -231,3 +231,45 @@ html,body{overflow-x:hidden;overflow-y:auto}
   from{opacity:0;transform:translate(-50%,calc(-50% - 14px))}
   to{opacity:1;transform:translate(-50%,-50%)}
 }
+
+
+/* Uneven, softly edge-lit backlight of a late-2000s colour LCD.
+   Keep the surrounding page and the phone photographs untouched. */
+.phone-lcd{
+  --lcd-center:#91afc3;
+  --lcd-mid:#a5c2d5;
+  --lcd-edge:#d0e9f3;
+  --lcd-glow:rgba(205,239,255,.74);
+  --lcd-halo:rgba(145,204,242,.30);
+  isolation:isolate;
+  box-shadow:0 0 2px 1px var(--lcd-glow),0 0 7px 2px var(--lcd-halo);
+}
+.app[data-device="blade"] .phone-lcd{
+  --lcd-center:#939fba;
+  --lcd-mid:#abb8ce;
+  --lcd-edge:#d5dff0;
+  --lcd-glow:rgba(219,230,255,.74);
+  --lcd-halo:rgba(166,181,232,.30);
+}
+.phone-lcd .screen-content,
+.app[data-device="blade"] .phone-lcd .screen-content{
+  background:radial-gradient(ellipse at 49% 46%,
+    var(--lcd-center) 0%,var(--lcd-mid) 55%,var(--lcd-edge) 100%);
+}
+.phone-lcd .status-bar{background:linear-gradient(#6094c8,#345f8d)}
+.phone-lcd .softkey-labels{background:linear-gradient(#5d9bc9,#2b6093)}
+.app[data-device="blade"] .phone-lcd .status-bar{background:linear-gradient(#768eb8,#405779)}
+.app[data-device="blade"] .phone-lcd .softkey-labels{background:linear-gradient(#829bc3,#41577e)}
+.phone-lcd::before{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  box-shadow:inset 0 0 2px 1px var(--lcd-glow),
+    inset 0 0 10px 2px var(--lcd-halo);
+}
+.phone-lcd::after{opacity:.16}
+.app:not(.is-locked) .phone-lcd{animation:lcd-backlight-on .42s ease-out both}
+.app.is-locked .phone-lcd{animation:none}
+@keyframes lcd-backlight-on{
+  0%{opacity:0;filter:brightness(.70)}
+  32%{opacity:1;filter:brightness(1.23)}
+  100%{opacity:1;filter:brightness(1)}
+}

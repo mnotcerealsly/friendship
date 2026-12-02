@@ -1,23 +1,23 @@
-/* Confirmed Korean inbox content. Relative dates and clock times are provisional. */
+/* Confirmed Korean inbox content. February 2007 dates and clock times are provisional. */
 window.PHONE_MESSAGES = {
   "razr": {
     "sms": [
       {
         "id": "zorro-reply",
         "from": "JASON",
-        "receivedAt": "오늘 10:17 AM",
+        "receivedAt": "2007.02.15 10:17 AM",
         "text": "알았어, 조로."
       },
       {
         "id": "zorro-start",
         "from": "JASON",
-        "receivedAt": "오늘 10:12 AM",
+        "receivedAt": "2007.02.15 10:12 AM",
         "text": "진정해, 조로. 아무도 너한테 칼 안 쥐여 줄 거니까."
       },
       {
         "id": "duty",
         "from": "JASON",
-        "receivedAt": "어제 8:50 PM",
+        "receivedAt": "2007.02.14 8:50 PM",
         "text": "오후 9시 30분\n뒷문\n토러스\n서류 지참"
       }
     ],
@@ -27,7 +27,7 @@ window.PHONE_MESSAGES = {
         "number": 1,
         "label": "MESSAGE 01",
         "sender": "제이슨",
-        "receivedAt": "어제 8:52 PM",
+        "receivedAt": "2007.02.14 8:52 PM",
         "timeout": false,
         "captions": [
           {
@@ -55,7 +55,7 @@ window.PHONE_MESSAGES = {
       {
         "id": "duty-ack",
         "from": "DAN",
-        "receivedAt": "어제 8:54 PM",
+        "receivedAt": "2007.02.14 8:54 PM",
         "text": "확인했어요."
       }
     ],
@@ -70,7 +70,7 @@ window.PHONE_MESSAGES = {
         "number": 2,
         "label": "MESSAGE 02",
         "sender": "댄",
-        "receivedAt": "오늘 10:14 AM",
+        "receivedAt": "2007.02.15 10:14 AM",
         "timeout": true,
         "captions": [
           {
@@ -96,7 +96,7 @@ window.PHONE_MESSAGES = {
         "number": 3,
         "label": "MESSAGE 03",
         "sender": "댄",
-        "receivedAt": "오늘 10:16 AM",
+        "receivedAt": "2007.02.15 10:16 AM",
         "timeout": true,
         "captions": [
           {

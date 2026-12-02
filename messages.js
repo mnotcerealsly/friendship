@@ -125,7 +125,7 @@ window.PHONE_MESSAGES = {
             "durationMs": 4600
           },
           {
-            "text": "그건 완전히 잘못 알고 있는 거예요.",
+            "text": "그거 완전히 잘못 알고 있는 거예요.",
             "durationMs": 3200
           },
           {
@@ -133,8 +133,16 @@ window.PHONE_MESSAGES = {
             "durationMs": 5500
           },
           {
-            "text": "그리고 거리 감각이 얼마나 중요한지 알기나 해요? 특히 에페는—",
-            "durationMs": 5000
+            "text": "그리고 거리 감각이 얼마나 중요한지 알기나 해요?",
+            "durationMs": 4200
+          },
+          {
+            "text": "발을 한 번 잘못 내디뎌도 상대에게 공격할 기회를 주는 거라고요.",
+            "durationMs": 5500
+          },
+          {
+            "text": "특히 에페는—",
+            "durationMs": 1300
           }
         ]
       },
@@ -153,6 +161,10 @@ window.PHONE_MESSAGES = {
           {
             "text": "거리와 타이밍을 판단하는 게 얼마나 중요한데요.",
             "durationMs": 4300
+          },
+          {
+            "text": "제가 그걸 배우느라 얼마나 오래 훈련했는데 그렇게 쉽게 말해요?",
+            "durationMs": 5600
           },
           {
             "text": "그리고 당신이 그때 말한 건 엄밀히 따지면 펜싱 기술도 아니고—",

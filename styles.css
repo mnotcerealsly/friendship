@@ -273,3 +273,12 @@ html,body{overflow-x:hidden;overflow-y:auto}
   32%{opacity:1;filter:brightness(1.23)}
   100%{opacity:1;filter:brightness(1)}
 }
+
+/* Message lists and timed Korean captions inside the compact LCD. */
+.screen-content[data-mode="sms"],.screen-content[data-mode="voicemail"]{overflow-y:auto;scrollbar-width:none;position:relative}
+.screen-content[data-mode="sms"] .menu-item,.screen-content[data-mode="voicemail"] .menu-item{flex-shrink:0;font-size:.88em}
+.screen-content[data-mode="sms-read"] .sms-body{min-height:0;overflow-y:auto}
+.caption-text.system-cue{font-size:.92em;font-weight:normal;line-height:1.45;color:#34536c}
+.screen-content[data-mode="playing"] .caption-text{min-height:0;overflow-wrap:anywhere;font-size:clamp(10px,3.5cqw,15px);line-height:1.45}
+.screen-content[data-mode="playing"] .caption-text.system-cue{font-size:.91em}
+.caption-status,.caption-progress{flex-shrink:0}

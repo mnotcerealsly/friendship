@@ -12,6 +12,7 @@ const safe=s=>{const d=document.createElement('div');d.textContent=String(s??'')
 const entries=()=>mode==='menu'?[{label:'TXT MESSAGES',type:'sms'},{label:'VOICE MAIL',type:'voicemail'}]:mode==='sms'?smss():mode==='voicemail'?vms():[];
 function render(){
   screenContent.innerHTML='';
+  screenContent.dataset.mode=mode;
   screenHeader.hidden=mode==='home';
   if(mode==='home'){
     screenHeader.textContent='';
@@ -20,7 +21,8 @@ function render(){
   }
   if(mode==='menu'||mode==='sms'||mode==='voicemail'){
     screenHeader.textContent=mode==='menu'?'MESSAGES':mode==='sms'?'TXT INBOX':'VOICE MAIL';
-    entries().forEach((item,index)=>{const div=document.createElement('div');div.className='menu-item'+(index===sel?' active':'');div.textContent=mode==='menu'?item.label:mode==='sms'?`${item.from} · ${item.receivedAt}`:item.pending?`${item.label} · 준비 중`:`${item.label} · ${item.receivedAt}`;div.title=item.receivedAt||'';screenContent.append(div);if(index===sel)div.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})});
+    entries().forEach((item,index)=>{const div=document.createElement('div');div.className='menu-item'+(index===sel?' active':'');div.textContent=mode==='menu'?item.label:mode==='sms'?`${item.from} · ${item.receivedAt}`:item.pending?`${item.label} · 준비 중`:`${item.label} · ${item.receivedAt}`;div.title=item.receivedAt||'';screenContent.append(div);});
+    const selected=screenContent.querySelector('.active');if(selected){const top=selected.offsetTop-screenContent.offsetTop;screenContent.scrollTop=Math.max(0,top+selected.offsetHeight-screenContent.clientHeight)}
     leftLabel.textContent='BACK';rightLabel.textContent='OPEN';return;
   }
   if(mode==='sms-read'){

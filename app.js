@@ -2,35 +2,35 @@
 'use strict';
 const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),photoBottom=document.getElementById('phonePhotoBottom'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
 const phones={razr:{img:'phone-dan.png',legacy:'phone-razr.webp',alt:'2007년형 은색 폴더폰',intro:"ON DAN'S PHONE..."},blade:{img:'phone-jason.png',legacy:'phone-blade.webp',alt:'2007년형 검정색 폴더폰',intro:"ON JASON'S PHONE..."}};
-const demoSms=[{label:'MESSAGE 01',from:'UNKNOWN',text:'문자메시지 내용은 아직 준비 중입니다.'},{label:'MESSAGE 02',from:'UNKNOWN',text:'이 영역에는 확정된 원고만 넣습니다.'}];
-const vms=Array.isArray(window.VOICEMAIL_DATA)?window.VOICEMAIL_DATA:[];
-const smss=Array.isArray(window.SMS_DATA)?window.SMS_DATA:demoSms;
+const inboxes=window.PHONE_MESSAGES||{};
+const vms=()=>inboxes[device]?.voicemail||[];
+const smss=()=>inboxes[device]?.sms||[];
 let device=Math.random()<.5?'razr':'blade',mode='home',sel=0,locked=true,token=0,timer=null,captionIndex=0,activeMsg=null;
 const dots=[...document.querySelectorAll('.device-dot')];
 const clear=()=>{token++;if(timer!==null){clearTimeout(timer);timer=null;}activeMsg=null;captionIndex=0;};
 const safe=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML};
-const entries=()=>mode==='menu'?[{label:'TXT MESSAGES',type:'sms'},{label:'VOICE MAIL',type:'voicemail'}]:mode==='sms'?smss:mode==='voicemail'?vms:[];
+const entries=()=>mode==='menu'?[{label:'TXT MESSAGES',type:'sms'},{label:'VOICE MAIL',type:'voicemail'}]:mode==='sms'?smss():mode==='voicemail'?vms():[];
 function render(){
   screenContent.innerHTML='';
   screenHeader.hidden=mode==='home';
   if(mode==='home'){
     screenHeader.textContent='';
-    screenContent.innerHTML=`<div class="home-clock">12:08</div><div class="home-alerts"><span><svg class="home-alert-icon" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx=".5"/><path d="m1.5 2 6.5 5 6.5-5"/></svg> TXT MESSAGES</span><span><svg class="home-alert-icon" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="4.5" cy="5.5" r="3.5"/><circle cx="13.5" cy="5.5" r="3.5"/><path d="M4.5 9h9"/><circle cx="4.5" cy="5.5" r=".8" fill="currentColor"/><circle cx="13.5" cy="5.5" r=".8" fill="currentColor"/></svg> ${vms.length.toString().padStart(2,'0')} VOICEMAILS</span></div>`;
+    screenContent.innerHTML=`<div class="home-clock">12:08</div><div class="home-alerts"><span><svg class="home-alert-icon" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx=".5"/><path d="m1.5 2 6.5 5 6.5-5"/></svg> TXT MESSAGES</span><span><svg class="home-alert-icon" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="4.5" cy="5.5" r="3.5"/><circle cx="13.5" cy="5.5" r="3.5"/><path d="M4.5 9h9"/><circle cx="4.5" cy="5.5" r=".8" fill="currentColor"/><circle cx="13.5" cy="5.5" r=".8" fill="currentColor"/></svg> ${vms().filter(m=>!m.pending).length.toString().padStart(2,'0')} VOICEMAILS</span></div>`;
     leftLabel.textContent='BACK';rightLabel.textContent='MENU';return;
   }
   if(mode==='menu'||mode==='sms'||mode==='voicemail'){
     screenHeader.textContent=mode==='menu'?'MESSAGES':mode==='sms'?'TXT INBOX':'VOICE MAIL';
-    entries().forEach((item,index)=>{const div=document.createElement('div');div.className='menu-item'+(index===sel?' active':'');div.textContent=item.label||`MESSAGE ${String(index+1).padStart(2,'0')}`;screenContent.append(div)});
+    entries().forEach((item,index)=>{const div=document.createElement('div');div.className='menu-item'+(index===sel?' active':'');div.textContent=mode==='menu'?item.label:mode==='sms'?`${item.from} · ${item.receivedAt}`:item.pending?`${item.label} · 준비 중`:`${item.label} · ${item.receivedAt}`;div.title=item.receivedAt||'';screenContent.append(div);if(index===sel)div.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})});
     leftLabel.textContent='BACK';rightLabel.textContent='OPEN';return;
   }
   if(mode==='sms-read'){
-    const item=smss[sel];screenHeader.textContent='TXT MESSAGE';
-    screenContent.innerHTML=`<div class="sms-body"><span class="sms-meta">FROM: ${safe(item.from||'UNKNOWN')}</span>${safe(item.text||'내용 준비 중')}</div>`;
+    const item=smss()[sel];screenHeader.textContent='TXT MESSAGE';
+    screenContent.innerHTML=`<div class="sms-body"><span class="sms-meta">FROM: ${safe(item.from||'UNKNOWN')}<br>${safe(item.receivedAt||'')}</span>${safe(item.text||'내용 준비 중')}</div>`;
     leftLabel.textContent='BACK';rightLabel.textContent='READ';return;
   }
   if(mode==='playing'){
-    screenHeader.textContent='PLAYING / VOICE MAIL';
-    screenContent.innerHTML='<div class="caption-status">NO AUDIO · TEXT ONLY</div><div class="caption-text" id="cue"></div><div class="caption-progress"><span id="progress"></span></div>';
+    screenHeader.textContent=`VOICE MAIL ${String(activeMsg.number).padStart(2,'0')}`;
+    screenContent.innerHTML='<div class="caption-status"></div><div class="caption-text" id="cue"></div><div class="caption-progress"><span id="progress"></span></div>';screenContent.querySelector('.caption-status').textContent=activeMsg.receivedAt||'';
     leftLabel.textContent='BACK';rightLabel.textContent='REPLAY';return;
   }
 }
@@ -45,11 +45,11 @@ function loadPhoto(next){
 }
 function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;loadPhoto(next);photo.alt=phones[next].alt;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
 function move(n){if(locked)return;const list=entries();if(!list.length)return;sel=(sel+n+list.length)%list.length;render()}
-function select(){if(locked)return;if(mode==='home'){mode='menu';sel=0;render();return}if(mode==='menu'){mode=entries()[sel].type;sel=0;render();return}if(mode==='sms'){mode='sms-read';render();return}if(mode==='voicemail'){activeMsg=vms[sel];captionIndex=0;mode='playing';render();playCue();return}if(mode==='playing'){captionIndex=0;clear();activeMsg=vms[sel];mode='playing';render();playCue()}}
+function select(){if(locked)return;if(mode==='home'){mode='menu';sel=0;render();return}if(mode==='menu'){mode=entries()[sel].type;sel=0;render();return}if(mode==='sms'){if(!smss()[sel])return;mode='sms-read';render();return}if(mode==='voicemail'){const msg=vms()[sel];if(!msg||msg.pending)return;activeMsg=msg;captionIndex=0;mode='playing';render();playCue();return}if(mode==='playing'){clear();activeMsg=vms()[sel];mode='playing';render();playCue()}}
 function back(){if(locked)return;clear();if(mode==='playing'){mode='voicemail'}else if(mode==='sms-read'){mode='sms'}else if(mode==='sms'||mode==='voicemail'){mode='menu';sel=0}else if(mode==='menu'){mode='home';sel=0}render()}
-function playCue(){if(mode!=='playing'||!activeMsg)return;const id=token,arr=activeMsg.captions||[];const cue=arr[captionIndex];const text=screenContent.querySelector('#cue'),progress=screenContent.querySelector('#progress');if(!text||!progress)return;
-  if(!cue){text.textContent='MESSAGE END';screenContent.querySelector('.caption-status').textContent='END OF VOICEMAIL';return}
-  text.textContent=cue.text||'';text.classList.remove('fade-in');void text.offsetWidth;text.classList.add('fade-in');progress.style.transition='none';progress.style.width='0%';void progress.offsetWidth;let duration=Math.max(500,Number(cue.durationMs)||2200);progress.style.transition=`width ${duration}ms linear`;progress.style.width='100%';captionIndex++;
+function playCue(){if(mode!=='playing'||!activeMsg)return;const id=token,arr=[{text:`음성메시지 ${activeMsg.number}번. ${activeMsg.sender}이 남긴 메시지입니다.`,durationMs:3000,system:true},...(activeMsg.captions||[])];const cue=arr[captionIndex];const text=screenContent.querySelector('#cue'),progress=screenContent.querySelector('#progress');if(!text||!progress)return;
+  if(!cue){text.classList.add('system-cue');text.textContent=activeMsg.timeout?'녹음 시간 초과. 메시지가 종료되었습니다.':'메시지가 종료되었습니다.';progress.style.transition='none';progress.style.width='100%';return}
+  text.classList.toggle('system-cue',!!cue.system);text.textContent=cue.text||'';text.classList.remove('fade-in');void text.offsetWidth;text.classList.add('fade-in');progress.style.transition='none';progress.style.width='0%';void progress.offsetWidth;let duration=Math.max(500,Number(cue.durationMs)||2200);progress.style.transition=`width ${duration}ms linear`;progress.style.width='100%';captionIndex++;
   timer=setTimeout(()=>{if(id===token){timer=null;playCue()}},duration+170);
 }
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{const act=button.dataset.action;if(act==='up')move(-1);if(act==='down')move(1);if(act==='back')back();if(act==='select')select()}));

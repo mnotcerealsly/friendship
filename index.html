@@ -6,23 +6,22 @@
   <meta name="theme-color" content="#161d29">
   <meta name="description" content="2007년 피츠버그 프렌드십, 두 대의 폴더폰에 남겨진 메시지.">
   <title>MEANS MOTIVE OMISSION — 2007</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261202-comic">
   
   
 </head>
 <body>
 <main class="app" id="app" data-device="razr">
   <nav class="device-switch" aria-label="휴대전화 변경">
-    <button class="device-dot" data-device="razr" aria-label="댄의 Motorola RAZR V3 보기" title="댄의 RAZR V3" type="button"></button>
-    <button class="device-dot" data-device="blade" aria-label="제이슨의 Samsung Blade 보기" title="제이슨의 Blade" type="button"></button>
+    <button class="device-dot" data-device="razr" aria-label="댄의 휴대전화 보기" title="댄의 휴대전화" type="button"></button>
+    <button class="device-dot" data-device="blade" aria-label="제이슨의 휴대전화 보기" title="제이슨의 휴대전화" type="button"></button>
   </nav>
-  <div class="phone-owner" id="phoneOwner" aria-live="polite">DAN CARVER / RAZR V3</div>
   <div class="phone-frame" id="phoneFrame">
     <img class="phone-photo" id="phonePhoto" src="phone-razr.webp" alt="2007년형 은색 폴더폰, 내부 LCD와 방향키 및 숫자 1·2·3이 보이는 모습" draggable="false">
     <img class="phone-photo phone-photo-bottom" id="phonePhotoBottom" src="phone-razr.webp" alt="" aria-hidden="true" draggable="false">
     <section class="phone-lcd" id="phoneLcd" aria-label="컬러 휴대전화 액정, 물리 버튼으로만 조작 가능">
-      <div class="status-bar"><span aria-hidden="true">▂▄▆</span><span id="lcdTime">12:08</span><span aria-hidden="true">◖ ▰</span></div>
-      <div class="screen-header" id="screenHeader">MOTOROLA</div>
+      <div class="status-bar"><svg class="status-icon signal-icon" viewBox="0 0 23 16" fill="currentColor" aria-hidden="true"><path d="M1 12h4v3H1zM7 8h4v7H7zM13 4h4v11h-4zM19 1h4v14h-4z"/></svg><span id="lcdTime">12:08</span><svg class="status-icon battery-icon" viewBox="0 0 25 16" fill="currentColor" aria-hidden="true"><rect x="1" y="3" width="20" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M22 6h2v4h-2zM3.5 5.5h4v5h-4zM9 5.5h4v5H9zM14.5 5.5h4v5h-4z"/></svg></div>
+      <div class="screen-header" id="screenHeader" hidden></div>
       <div class="screen-content" id="screenContent" aria-live="polite"></div>
       <div class="softkey-labels"><span id="leftLabel">BACK</span><span id="rightLabel">MENU</span></div>
     </section>
@@ -37,10 +36,10 @@
     </div>
   </div>
   <div class="scene-caption" id="sceneCaption" role="status" aria-live="polite" aria-atomic="true">
-    <div class="scene-time">PITTSBURGH, PA <span>·</span> 2007</div>
+    <div class="scene-time">MEANWHILE...</div>
     <p id="sceneText"></p>
   </div>
   <p class="key-hint" id="keyHint">▲▼ 이동 <span>/</span> ◀ 뒤로 <span>/</span> ▶ 재생·열기</p>
 </main>
-<script src="messages.js" defer></script><script src="app.js" defer></script></body>
+<script src="messages.js" defer></script><script src="app.js?v=20261202-comic" defer></script></body>
 </html>

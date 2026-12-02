@@ -49,15 +49,15 @@ window.PHONE_MESSAGES = {
         "timeout": false,
         "captions": [
           {
-            "text": "댄, 물건 받는 장소가 뒤쪽으로 바뀌었어.",
+            "text": "댄, 물건 받는 장소가\n뒤쪽으로 바뀌었어.",
             "durationMs": 3600
           },
           {
-            "text": "뭐든 인수하기 전에 서류부터 확인해.",
+            "text": "뭐든 인수하기 전에\n서류부터 확인해.",
             "durationMs": 3500
           },
           {
-            "text": "안 맞는 게 있으면 그대로 두고 나한테 전화해.",
+            "text": "안 맞는 게 있으면\n그대로 두고 나한테 전화해.",
             "durationMs": 4200
           },
           {
@@ -99,11 +99,11 @@ window.PHONE_MESSAGES = {
             "durationMs": 2700
           },
           {
-            "text": "…아, 그래도 올 거면 파르미지아노 레지아노 좀 사 와요.",
+            "text": "…아, 그래도 올 거면\n파르미지아노 레지아노 좀 사 와요.",
             "durationMs": 4500
           },
           {
-            "text": "지난번처럼 초록색 통에 든 가루 치즈 말고요.",
+            "text": "지난번처럼 초록색 통에 든\n가루 치즈 말고요.",
             "durationMs": 3400
           },
           {
@@ -133,7 +133,7 @@ window.PHONE_MESSAGES = {
             "durationMs": 5500
           },
           {
-            "text": "그리고 거리 감각이 얼마나 중요한지 알기나 해요?",
+            "text": "그리고 거리 감각이\n얼마나 중요한지 알기나 해요?",
             "durationMs": 4200
           },
           {
@@ -155,11 +155,11 @@ window.PHONE_MESSAGES = {
         "timeout": true,
         "captions": [
           {
-            "text": "봐요, 제이슨. 에페는 상대의 전신이 유효면이라서",
+            "text": "봐요, 제이슨. 에페는\n상대의 전신이 유효면이라서",
             "durationMs": 4100
           },
           {
-            "text": "거리와 타이밍을 판단하는 게 얼마나 중요한데요.",
+            "text": "거리와 타이밍을 판단하는 게\n얼마나 중요한데요.",
             "durationMs": 4300
           },
           {
@@ -181,32 +181,20 @@ window.PHONE_MESSAGES = {
         "timeout": false,
         "captions": [
           {
-            "text": "아, 제이슨. 이제야 문자 봤어요.",
-            "durationMs": 2500
+            "text": "아, 제이슨. 이제야 문자 봤어요.\n목욕 중이었거든요.",
+            "durationMs": 4200
           },
           {
-            "text": "목욕 중이었거든요.",
-            "durationMs": 1700
-          },
-          {
-            "text": "근데 온수가 안 나오는 건 배관 문제지, 제 잘못은 아니잖아요?",
+            "text": "근데 온수가 안 나오는 건\n배관 문제지, 제 잘못은 아니잖아요?",
             "durationMs": 4600
           },
           {
-            "text": "참, 목욕 끝나고 샤워도 했어요.",
-            "durationMs": 2600
+            "text": "참, 목욕 끝나고 샤워도 했어요.\n아주 개운하네요.",
+            "durationMs": 4100
           },
           {
-            "text": "아주 개운하네요.",
-            "durationMs": 1500
-          },
-          {
-            "text": "그쪽도 씻었길 바라요.",
-            "durationMs": 1800
-          },
-          {
-            "text": "좋은 하루 보내요, 제이슨.",
-            "durationMs": 2200
+            "text": "그쪽도 씻었길 바라요.\n좋은 하루 보내요, 제이슨.",
+            "durationMs": 4000
           }
         ]
       }

@@ -102,3 +102,58 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .app[data-device="blade"] .key-left,.app[data-device="blade"] .key-right{top:76.3%}
 .app[data-device="blade"] .key-ok{top:76%}
 .app[data-device="blade"] .key-soft-left,.app[data-device="blade"] .key-soft-right{top:71.5%}
+
+/* Precise 942 x 2048 PNG calibration from the two owner-supplied guides.
+   Both images use identical pixels, no artificial hinge cuts or image compression. */
+html,body{overflow-x:hidden;overflow-y:auto}
+.app.aligned-assets{
+  --phone-w:min(115vw,540px);
+  min-height:100dvh;
+  height:auto;
+  overflow:visible;
+  padding-bottom:24px;
+}
+.app.aligned-assets .phone-frame{margin-top:-38px}
+.app.aligned-assets .phone-photo:not(.phone-photo-bottom){clip-path:none}
+.app.aligned-assets .phone-photo-bottom{display:none}
+.app.aligned-assets .phone-lcd,
+.app.aligned-assets[data-device="blade"] .phone-lcd{
+  top:22.509765625%;
+  left:21.549893843%;
+  width:57.006369427%;
+  height:35.05859375%;
+  border-radius:0;
+}
+.app.aligned-assets .key-hitbox button{min-height:0}
+.app.aligned-assets .key-soft-left,
+.app.aligned-assets[data-device="blade"] .key-soft-left{
+  left:16.878980892%;right:auto;top:79.736328125%;width:15.498938429%;height:6.103515625%;
+}
+.app.aligned-assets .key-soft-right,
+.app.aligned-assets[data-device="blade"] .key-soft-right{
+  left:68.152866242%;right:auto;top:79.736328125%;width:15.392781316%;height:6.103515625%;
+}
+.app.aligned-assets .key-up,
+.app.aligned-assets[data-device="blade"] .key-up{
+  left:41%;top:79.85%;width:18%;height:5.55%;
+}
+.app.aligned-assets .key-down,
+.app.aligned-assets[data-device="blade"] .key-down{
+  left:41%;top:89.23%;width:18%;height:5.35%;
+}
+.app.aligned-assets .key-left,
+.app.aligned-assets[data-device="blade"] .key-left{
+  left:32.48%;top:84.9%;width:11.2%;height:5.15%;
+}
+.app.aligned-assets .key-right,
+.app.aligned-assets[data-device="blade"] .key-right{
+  left:56.3%;top:84.9%;width:10.91%;height:5.15%;
+}
+.app.aligned-assets .key-ok,
+.app.aligned-assets[data-device="blade"] .key-ok{
+  left:43.5%;top:85%;width:13%;height:4.55%;
+}
+@media(max-width:420px){
+  .app.aligned-assets{--phone-w:115vw}
+  .app.aligned-assets .phone-frame{margin-top:-31px}
+}

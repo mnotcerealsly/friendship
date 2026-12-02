@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
-const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),owner=document.getElementById('phoneOwner'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
-const phones={razr:{name:'DAN CARVER / RAZR V3',brand:'MOTOROLA',img:'phone-razr.webp',alt:'2007년형 은색 RAZR 스타일의 열린 폴더폰',intro:'댄의 휴대전화에 확인하지 않은 메시지가 있다.'},blade:{name:'JASON BETTIS / BLADE',brand:'SAMSUNG',img:'phone-blade.webp',alt:'2007년형 검정색 Blade 스타일의 열린 폴더폰',intro:'제이슨의 휴대전화에 확인하지 않은 메시지가 있다.'}};
+const app=document.getElementById('app'),photo=document.getElementById('phonePhoto'),photoBottom=document.getElementById('phonePhotoBottom'),owner=document.getElementById('phoneOwner'),intro=document.getElementById('sceneCaption'),introText=document.getElementById('sceneText'),screenHeader=document.getElementById('screenHeader'),screenContent=document.getElementById('screenContent'),leftLabel=document.getElementById('leftLabel'),rightLabel=document.getElementById('rightLabel');
+const phones={razr:{name:'DAN CARVER / RAZR V3',brand:'MOTOROLA',img:'phone-dan.png',legacy:'phone-razr.webp',alt:'2007년형 은색 RAZR 스타일의 열린 폴더폰',intro:'댄의 휴대전화에 확인하지 않은 메시지가 있다.'},blade:{name:'JASON BETTIS / BLADE',brand:'SAMSUNG',img:'phone-jason.png',legacy:'phone-blade.webp',alt:'2007년형 검정색 Blade 스타일의 열린 폴더폰',intro:'제이슨의 휴대전화에 확인하지 않은 메시지가 있다.'}};
 const demoSms=[{label:'MESSAGE 01',from:'UNKNOWN',text:'문자메시지 내용은 아직 준비 중입니다.'},{label:'MESSAGE 02',from:'UNKNOWN',text:'이 영역에는 확정된 원고만 넣습니다.'}];
 const vms=Array.isArray(window.VOICEMAIL_DATA)?window.VOICEMAIL_DATA:[];
 const smss=Array.isArray(window.SMS_DATA)?window.SMS_DATA:demoSms;
@@ -34,7 +34,15 @@ function render(){
   }
 }
 function showIntro(){locked=true;app.classList.add('is-locked');intro.hidden=false;intro.classList.remove('is-hiding');introText.textContent=phones[device].intro;const id=token;timer=setTimeout(()=>{if(id!==token)return;intro.classList.add('is-hiding');timer=setTimeout(()=>{if(id!==token)return;intro.hidden=true;locked=false;app.classList.remove('is-locked');timer=null;render()},450)},1850)}
-function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;photo.src=phones[next].img;document.getElementById('phonePhotoBottom').src=phones[next].img;photo.alt=phones[next].alt;owner.textContent=phones[next].name;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
+function loadPhoto(next){
+  const p=phones[next];let fallback=false;
+  app.classList.remove('aligned-assets');
+  photo.onload=()=>{if(device!==next)return;app.classList.toggle('aligned-assets',!fallback && photo.naturalWidth===942 && photo.naturalHeight===2048)};
+  photo.onerror=()=>{if(device!==next||fallback)return;fallback=true;app.classList.remove('aligned-assets');photo.src=p.legacy};
+  photoBottom.src=p.legacy;
+  photo.src=p.img;
+}
+function switchPhone(next,withIntro=true){if(!phones[next])return;clear();device=next;mode='home';sel=0;app.dataset.device=next;loadPhoto(next);photo.alt=phones[next].alt;owner.textContent=phones[next].name;dots.forEach(d=>{let on=d.dataset.device===next;d.classList.toggle('active',on);d.setAttribute('aria-pressed',String(on))});render();if(withIntro)showIntro()}
 function move(n){if(locked)return;const list=entries();if(!list.length)return;sel=(sel+n+list.length)%list.length;render()}
 function select(){if(locked)return;if(mode==='home'){mode='menu';sel=0;render();return}if(mode==='menu'){mode=entries()[sel].type;sel=0;render();return}if(mode==='sms'){mode='sms-read';render();return}if(mode==='voicemail'){activeMsg=vms[sel];captionIndex=0;mode='playing';render();playCue();return}if(mode==='playing'){captionIndex=0;clear();activeMsg=vms[sel];mode='playing';render();playCue()}}
 function back(){if(locked)return;clear();if(mode==='playing'){mode='voicemail'}else if(mode==='sms-read'){mode='sms'}else if(mode==='sms'||mode==='voicemail'){mode='menu';sel=0}else if(mode==='menu'){mode='home';sel=0}render()}

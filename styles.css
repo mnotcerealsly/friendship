@@ -1,11 +1,11 @@
 :root{color-scheme:dark;--case:#111823;--type:#f5f7fc;--soft:#d7ebf7}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;overflow:hidden}
-body{background:radial-gradient(ellipse 58% 66% at 50% 40%,#34485c 0%,#192434 55%,#0e1420 100%);font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--type)}
+body{background:#141414;font-family:Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--type)}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .app{--phone-w:min(395px,95vw,calc((100dvh - 104px)*340/781));min-height:100dvh;height:100dvh;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate;padding-top:15px;overflow:hidden}
-.app:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 2px,#c6d7ec 3px 3px);pointer-events:none}
+.app:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 2px,#c6d7ec 3px 3px);pointer-events:none}
 .device-switch{display:flex;gap:12px;align-items:center;justify-content:center;height:24px;z-index:6}
 .device-dot{width:13px;height:13px;padding:0;border-radius:50%;border:1px solid #b7c6d4;background:#687a8a;box-shadow:0 0 0 2px #0d1623aa;transition:background .18s,transform .18s}
 .device-dot.active{background:#fff;transform:scale(1.16);box-shadow:0 0 0 2px #354a62,0 0 10px #dbefff44}
